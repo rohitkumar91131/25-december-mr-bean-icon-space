@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mr. Bean · Icon &amp; Theme Studio</title>
+<style>
+  :root {
+    --bg: #0b101d; --panel: #131b2e; --raised: #1b253f; --inset: #0d1424;
+    --text: #f6f8ff; --muted: #98a8c7; --line: #293654; --accent: #f6cf78;
+    --accent-fg: #141926; --danger: #c63d55; --ok: #6ee7b7;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--text); display: grid; grid-template-columns: 300px 1fr; min-height: 100vh; }
+  aside { background: var(--panel); border-right: 1px solid var(--line); padding: 18px; display: flex; flex-direction: column; gap: 14px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+  h1 { margin: 0; font-size: 18px; display: flex; align-items: center; gap: 8px; }
+  .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  button { cursor: pointer; font: inherit; border-radius: 10px; border: 1px solid var(--line); background: var(--raised); color: var(--text); padding: 8px 12px; transition: .15s; }
+  button:hover:not(:disabled) { border-color: var(--accent); }
+  button.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); font-weight: 600; }
+  button.danger { background: rgba(198,61,85,.18); border-color: var(--danger); color: #ffb4c2; }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  .occ-list { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .occ-item { text-align: left; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; background: var(--inset); }
+  .occ-item.active { border-color: var(--accent); background: var(--raised); box-shadow: 0 0 0 1px var(--accent) inset; }
+  .occ-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-weight: 600; font-size: 14px; }
+  .swatch { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(255,255,255,.35); flex-shrink: 0; }
+  .occ-meta { font-size: 11px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .badge { padding: 2px 6px; border-radius: 999px; font-size: 10px; background: rgba(246,207,120,.14); color: var(--accent); border: 1px solid rgba(246,207,120,.3); }
+  .badge.once { background: rgba(110,231,183,.14); color: var(--ok); border-color: rgba(110,231,183,.3); }
+  .git-box { border-top: 1px solid var(--line); padding-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .git-stat { font-size: 12px; color: var(--muted); }
+  main { padding: 24px 28px 60px; max-width: 1260px; width: 100%; }
+  .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+  .topbar h2 { margin: 0; font-size: 22px; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin-bottom: 18px; }
+  .card h3 { margin: 0 0 12px; font-size: 15px; display: flex; align-items: center; justify-content: space-between; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  label { display: flex; flex-direction: column; gap: 5px; font-size: 12px; color: var(--muted); }
+  input[type="text"], input[type="date"], select, textarea {
+    background: var(--inset); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font: inherit; font-size: 13px;
+  }
+  input[type="color"] { width: 40px; height: 34px; border: 1px solid var(--line); border-radius: 8px; background: var(--inset); padding: 2px; cursor: pointer; }
+  .color-field { display: flex; align-items: center; gap: 8px; }
+  .color-field input[type="text"] { width: 100%; min-width: 0; }
+  .check-row { flex-direction: row; align-items: center; gap: 8px; color: var(--text); font-size: 13px; padding-top: 20px; }
+  .check-row input { width: 16px; height: 16px; accent-color: var(--accent); }
+  .theme-preview { border-radius: 14px; padding: 18px; border: 1px solid var(--line); margin-bottom: 14px; position: relative; overflow: hidden; }
+  .theme-preview-bg { position: absolute; inset: 0; background-size: cover; background-position: center; pointer-events: none; }
+  .theme-preview-inner { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 12px; }
+  .pv-header { display: flex; align-items: center; justify-content: space-between; }
+  .pv-brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; }
+  .pv-brand img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+  .pv-bar { display: flex; gap: 8px; align-items: center; padding: 10px; border-radius: 12px; }
+  .pv-input { flex: 1; padding: 8px 12px; border-radius: 8px; font-size: 12px; }
+  .pv-btn { padding: 7px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; }
+  .dropzone { border: 2px dashed var(--line); border-radius: 12px; padding: 16px; text-align: center; color: var(--muted); font-size: 13px; margin-bottom: 16px; transition: .15s; cursor: pointer; }
+  .dropzone.drag { border-color: var(--accent); background: rgba(246,207,120,.08); color: var(--text); }
+  .group-title { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); margin: 16px 0 8px; }
+  .icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+  .slot { background: var(--inset); border: 1px solid var(--line); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 8px; transition: .15s; }
+  .slot.drag { border-color: var(--accent); background: rgba(246,207,120,.1); }
+  .slot-top { display: flex; align-items: center; gap: 10px; }
+  .slot-preview { width: 48px; height: 48px; border-radius: 10px; background: repeating-conic-gradient(#1f2937 0% 25%, #111827 0% 50%) 50% / 12px 12px; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; border: 1px solid var(--line); }
+  .slot-preview img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .slot-info { min-width: 0; flex: 1; }
+  .slot-label { font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .slot-role { font-size: 11px; color: var(--muted); font-family: ui-monospace, monospace; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .slot-status { font-size: 11px; color: var(--ok); }
+  .slot-status.missing { color: var(--muted); }
+  .slot-actions { display: flex; gap: 6px; }
+  .slot-actions button { padding: 5px 8px; font-size: 11px; flex: 1; }
+  .toast { position: fixed; bottom: 20px; right: 20px; background: var(--raised); border: 1px solid var(--accent); padding: 12px 16px; border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,.5); z-index: 99; max-width: 420px; font-size: 13px; display: none; }
+  .toast.show { display: block; }
+  .toast.err { border-color: var(--danger); color: #ffb4c2; }
+  @media (max-width: 860px) { body { grid-template-columns: 1fr; } aside { position: static; height: auto; } }
+</style>
+</head>
+<body>
+  <aside>
+    <div>
+      <h1>🎨 Icon &amp; Theme Studio</h1>
+      <div class="sub">Mr. Bean Icon Space · localhost</div>
+    </div>
+    <button class="primary" id="newBtn">+ New Occasion</button>
+    <div class="occ-list" id="occList"></div>
+    <div class="git-box">
+      <div class="git-stat" id="gitStat">Checking git status…</div>
+      <button class="primary" id="pushBtn">⬆ Commit &amp; Push to GitHub</button>
+    </div>
+  </aside>
+
+  <main>
+    <div class="topbar">
+      <div>
+        <h2 id="editorTitle">Select or create an occasion</h2>
+        <div class="sub" id="validitySummary"></div>
+      </div>
+      <div class="actions">
+        <button id="saveBtn" class="primary">💾 Save Occasion</button>
+        <button id="deleteBtn" class="danger">🗑 Delete</button>
+      </div>
+    </div>
+
+    <section class="card">
+      <h3>1. Schedule &amp; Validity</h3>
+      <div class="grid-2">
+        <label>Occasion Name
+          <input type="text" id="fName" placeholder="e.g. Fauji Movie Release">
+        </label>
+        <label>Occasion ID (slug)
+          <input type="text" id="fId" placeholder="e.g. fauji">
+        </label>
+        <label>Folder Name in Repo
+          <input type="text" id="fFolder" placeholder="e.g. fauji">
+        </label>
+        <label>Start Date (IST)
+          <input type="date" id="fStart">
+        </label>
+        <label>End Date (IST)
+          <input type="date" id="fEnd">
+        </label>
+        <label class="check-row">
+          <input type="checkbox" id="fRepeat">
+          Repeat every year (e.g. Christmas, Holi)
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>
+        <span>2. App Theme &amp; Background</span>
+        <select id="copyThemeFrom" style="max-width:220px;"><option value="">Copy palette from…</option></select>
+      </h3>
+      <div class="theme-preview" id="themePreview">
+        <div class="theme-preview-bg" id="previewBgImg"></div>
+        <div class="theme-preview-inner">
+          <div class="pv-header">
+            <div class="pv-brand"><img id="previewLogo" src="/asset/general/favicon.png" alt=""> <span id="previewTitle">Mr. bean</span> <span id="previewMark">✦</span></div>
+            <span class="pv-btn" id="previewSec">Settings</span>
+          </div>
+          <div class="pv-bar" id="previewBar">
+            <div class="pv-input" id="previewInput">Search photos, videos, PDFs…</div>
+            <span class="pv-btn" id="previewAcc">Gallery</span>
+          </div>
+        </div>
+      </div>
+      <div class="grid-2" id="themeFields"></div>
+      <div class="grid-2" style="margin-top:12px;">
+        <label style="grid-column: 1 / -1;">Page Background Gradient (CSS)
+          <textarea id="tPageGradient" rows="2"></textarea>
+        </label>
+        <label>Optional Background Image
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input type="file" id="bgFileInput" accept="image/*" style="display:none;">
+            <button type="button" id="uploadBgBtn">Upload Background Image</button>
+            <button type="button" id="clearBgBtn" class="danger">Remove</button>
+            <span class="sub" id="bgStatus">None</span>
+          </div>
+        </label>
+        <label>Background Image Opacity (<span id="bgOpVal">0.25</span>)
+          <input type="range" id="tBgOpacity" min="0.05" max="1" step="0.05" value="0.25">
+        </label>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>
+        <span>3. Component Icons &amp; GIFs (<span id="iconCount">0/31</span>)</span>
+        <span class="sub">Saved with exact Mr. Bean role filenames</span>
+      </h3>
+      <div class="dropzone" id="bulkDrop">
+        <strong>Bulk Drop Icons Here</strong> or click to choose multiple files — automatically matched by filename (e.g. <code>favicon.png</code>, <code>sync-icon.webp</code>, <code>waiting.gif</code>)
+        <input type="file" id="bulkInput" multiple accept="image/*" style="display:none;">
+      </div>
+      <div id="iconGroups"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <input type="file" id="singleInput" accept="image/*" style="display:none;">
+
+<script>
+let state = { roles: [], occasions: [], defaultTheme: {}, git: { changes: [] } };
+let currentId = null;
+let isNew = false;
+let activeUploadRole = null;
+
+const COLOR_FIELDS = [
+  ["bg", "Page Background (--bg)"],
+  ["panel", "Panel (--panel)"],
+  ["panelRaised", "Raised Card (--panel-raised)"],
+  ["inset", "Inset (--inset)"],
+  ["inputBg", "Input Background (--input-bg)"],
+  ["text", "Main Text (--text)"],
+  ["muted", "Muted Text (--muted)"],
+  ["line", "Border Line (--line)"],
+  ["accent", "Accent (--accent)"],
+  ["accentHover", "Accent Hover (--accent-hover)"],
+  ["onAccent", "Text on Accent (--on-accent)"],
+  ["secondary", "Secondary Button (--secondary)"],
+  ["themeColor", "Browser Theme Color"],
+  ["brandMark", "Brand Symbol (e.g. ✦ 🎬)", "text"],
+];
+
+const $ = id => document.getElementById(id);
+const slugify = v => String(v || "").normalize("NFKC").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+
+function toast(msg, err = false) {
+  const el = $("toast");
+  el.textContent = msg;
+  el.className = "toast show" + (err ? " err" : "");
+  clearTimeout(toast.t);
+  toast.t = setTimeout(() => el.classList.remove("show"), 4500);
+}
+
+async function api(path, options = {}) {
+  const res = await fetch(path, options);
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+  return data;
+}
+
+function buildThemeFields() {
+  const box = $("themeFields");
+  box.innerHTML = "";
+  for (const [key, label, kind] of COLOR_FIELDS) {
+    const wrap = document.createElement("label");
+    wrap.textContent = label;
+    if (kind === "text") {
+      const inp = document.createElement("input");
+      inp.type = "text"; inp.id = "t_" + key;
+      inp.oninput = updatePreview;
+      wrap.append(inp);
+    } else {
+      const row = document.createElement("div"); row.className = "color-field";
+      const pick = document.createElement("input"); pick.type = "color"; pick.id = "c_" + key;
+      const txt = document.createElement("input"); txt.type = "text"; txt.id = "t_" + key;
+      pick.oninput = () => { txt.value = pick.value.toUpperCase(); updatePreview(); };
+      txt.oninput = () => { if (/^#[0-9a-f]{6}$/i.test(txt.value)) pick.value = txt.value; updatePreview(); };
+      row.append(pick, txt);
+      wrap.append(row);
+    }
+    box.append(wrap);
+  }
+}
+
+function readThemeForm() {
+  const theme = { ...state.defaultTheme };
+  for (const [key] of COLOR_FIELDS) theme[key] = $("t_" + key).value.trim() || state.defaultTheme[key];
+  theme.pageGradient = $("tPageGradient").value.trim();
+  theme.backgroundOpacity = Number($("tBgOpacity").value) || 0.25;
+  const occ = state.occasions.find(o => o.id === currentId);
+  theme.backgroundImage = occ?.theme?.backgroundImage || "";
+  return theme;
+}
+
+function setThemeForm(theme) {
+  const merged = { ...state.defaultTheme, ...(theme || {}) };
+  for (const [key, , kind] of COLOR_FIELDS) {
+    $("t_" + key).value = merged[key] || "";
+    if (kind !== "text" && /^#[0-9a-f]{6}$/i.test(merged[key] || "")) $("c_" + key).value = merged[key];
+  }
+  $("tPageGradient").value = merged.pageGradient || "";
+  $("tBgOpacity").value = merged.backgroundOpacity ?? 0.25;
+  $("bgOpVal").textContent = String($("tBgOpacity").value);
+  $("bgStatus").textContent = merged.backgroundImage || "None";
+  updatePreview();
+}
+
+function updatePreview() {
+  const t = readThemeForm();
+  const pv = $("themePreview");
+  pv.style.background = t.pageGradient || t.bg;
+  pv.style.color = t.text;
+  pv.style.borderColor = t.line;
+  $("previewMark").textContent = t.brandMark || "✦";
+  $("previewMark").style.color = t.accent;
+  $("previewBar").style.background = t.panel;
+  $("previewBar").style.border = `1px solid ${t.line}`;
+  $("previewInput").style.background = t.inputBg;
+  $("previewInput").style.color = t.muted;
+  $("previewAcc").style.background = t.accent;
+  $("previewAcc").style.color = t.onAccent;
+  $("previewSec").style.background = t.secondary;
+  $("previewSec").style.color = t.text;
+  $("bgOpVal").textContent = String($("tBgOpacity").value);
+  const occ = state.occasions.find(o => o.id === currentId);
+  const bgImg = $("previewBgImg");
+  if (occ && t.backgroundImage) {
+    bgImg.style.backgroundImage = `url("/asset/${encodeURIComponent(occ.folder)}/${encodeURIComponent(t.backgroundImage)}?t=${Date.now()}")`;
+    bgImg.style.opacity = String(t.backgroundOpacity ?? 0.25);
+  } else {
+    bgImg.style.backgroundImage = "";
+  }
+  const fav = occ?.icons?.["favicon.png"];
+  $("previewLogo").src = fav
+    ? `/asset/${encodeURIComponent(occ.folder)}/${encodeURIComponent(fav)}?t=${Date.now()}`
+    : "/asset/general/favicon.png";
+}
+
+function updateValiditySummary() {
+  const start = $("fStart").value, end = $("fEnd").value || start, repeat = $("fRepeat").checked;
+  if (!start) { $("validitySummary").textContent = "Pick a start and end date"; return; }
+  const range = start === end ? start : `${start} → ${end}`;
+  $("validitySummary").textContent = repeat
+    ? `Repeats every year · Valid window: ${range.replace(/\d{4}-/g, "")} (IST)`
+    : `One-time event · Valid: ${range} (IST)`;
+}
+
+function renderSidebar() {
+  const list = $("occList");
+  list.innerHTML = "";
+  const copySel = $("copyThemeFrom");
+  copySel.innerHTML = `<option value="">Copy palette from…</option>`;
+  for (const occ of state.occasions) {
+    const opt = document.createElement("option");
+    opt.value = occ.id; opt.textContent = occ.name;
+    copySel.append(opt);
+
+    const btn = document.createElement("button");
+    btn.className = "occ-item" + (occ.id === currentId && !isNew ? " active" : "");
+    const count = Object.keys(occ.icons || {}).length;
+    const range = occ.startDate === occ.endDate ? occ.startDate : `${occ.startDate} → ${occ.endDate}`;
+    btn.innerHTML = `
+      <div class="occ-top">
+        <span>${occ.name}</span>
+        <span class="swatch" style="background:${occ.theme?.accent || "#f6cf78"}"></span>
+      </div>
+      <div class="occ-meta">
+        <span class="badge ${occ.repeatYearly ? "" : "once"}">${occ.repeatYearly ? "Yearly" : "One-time"}</span>
+        <span>${range}</span>
+        <span>${count}/${state.roles.length} icons</span>
+      </div>
+    `;
+    btn.onclick = () => selectOccasion(occ.id);
+    list.append(btn);
+  }
+  const n = state.git?.changes?.length || 0;
+  $("gitStat").textContent = n ? `${n} unpublished file change(s) on ${state.git.branch}` : `Clean · synced with GitHub (${state.git?.branch || "main"})`;
+}
+
+function renderIcons() {
+  const occ = !isNew ? state.occasions.find(o => o.id === currentId) : null;
+  const groups = new Map();
+  for (const r of state.roles) {
+    if (!groups.has(r.group)) groups.set(r.group, []);
+    groups.get(r.group).push(r);
+  }
+  const count = occ ? Object.keys(occ.icons || {}).length : 0;
+  $("iconCount").textContent = `${count}/${state.roles.length}`;
+  const container = $("iconGroups");
+  container.innerHTML = "";
+  for (const [groupName, items] of groups) {
+    const h = document.createElement("div");
+    h.className = "group-title";
+    h.textContent = groupName;
+    const grid = document.createElement("div");
+    grid.className = "icon-grid";
+    for (const item of items) {
+      const assigned = occ?.icons?.[item.role];
+      const src = assigned
+        ? `/asset/${encodeURIComponent(occ.folder)}/${encodeURIComponent(assigned)}?t=${Date.now()}`
+        : `/asset/general/${encodeURIComponent(item.role)}`;
+      const card = document.createElement("div");
+      card.className = "slot";
+      card.innerHTML = `
+        <div class="slot-top">
+          <div class="slot-preview"><img src="${src}" alt="${item.label}" onerror="this.style.opacity=0.2"></div>
+          <div class="slot-info">
+            <div class="slot-label" title="${item.label}">${item.label}</div>
+            <div class="slot-role" title="${item.role}">${item.role}</div>
+            <div class="slot-status ${assigned ? "" : "missing"}">${assigned ? "✓ " + assigned : "Using default"}</div>
+          </div>
+        </div>
+        <div class="slot-actions">
+          <button type="button" data-up>Upload</button>
+          ${assigned ? `<button type="button" class="danger" data-del>Reset</button>` : ""}
+        </div>
+      `;
+      card.querySelector("[data-up]").onclick = () => {
+        if (isNew) return toast("Save the occasion first before uploading icons.", true);
+        activeUploadRole = item.role;
+        $("singleInput").value = "";
+        $("singleInput").click();
+      };
+      const delBtn = card.querySelector("[data-del]");
+      if (delBtn) delBtn.onclick = async () => {
+        try {
+          const data = await api(`/api/occasions/${encodeURIComponent(currentId)}/icon?role=${encodeURIComponent(item.role)}`, { method: "DELETE" });
+          state.occasions = data.occasions; state.git = data.git;
+          renderSidebar(); renderIcons(); updatePreview();
+          toast(`Reset ${item.role} to default`);
+        } catch (e) { toast(e.message, true); }
+      };
+      card.ondragover = e => { e.preventDefault(); card.classList.add("drag"); };
+      card.ondragleave = () => card.classList.remove("drag");
+      card.ondrop = async e => {
+        e.preventDefault(); card.classList.remove("drag");
+        if (isNew) return toast("Save the occasion first before uploading icons.", true);
+        const file = e.dataTransfer.files?.[0];
+        if (file) await uploadSingleIcon(item.role, file);
+      };
+      grid.append(card);
+    }
+    container.append(h, grid);
+  }
+}
+
+async function uploadSingleIcon(role, file) {
+  try {
+    const data = await api(`/api/occasions/${encodeURIComponent(currentId)}/icon?role=${encodeURIComponent(role)}&filename=${encodeURIComponent(file.name)}`, {
+      method: "POST", body: file,
+    });
+    state.occasions = data.occasions; state.git = data.git;
+    renderSidebar(); renderIcons(); updatePreview();
+    toast(`Uploaded ${role} → ${data.filename}`);
+  } catch (e) { toast(e.message, true); }
+}
+
+async function handleBulkFiles(fileList) {
+  if (isNew) return toast("Save the occasion first before uploading icons.", true);
+  const files = Array.from(fileList || []);
+  const norm = s => s.replace(/\(\d+\)/g, "").replace(/\.[^.]+$/, "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+  let matched = 0, skipped = [];
+  for (const file of files) {
+    const stem = norm(file.name);
+    const role = state.roles.find(r => norm(r.role) === stem || norm(r.preferred) === stem);
+    if (role) {
+      await uploadSingleIcon(role.role, file);
+      matched++;
+    } else skipped.push(file.name);
+  }
+  toast(`Matched ${matched} icon(s)` + (skipped.length ? ` · Unmatched: ${skipped.slice(0, 3).join(", ")}` : ""));
+}
+
+function selectOccasion(id) {
+  const occ = state.occasions.find(o => o.id === id);
+  if (!occ) return;
+  isNew = false; currentId = occ.id;
+  $("editorTitle").textContent = occ.name;
+  $("fName").value = occ.name;
+  $("fId").value = occ.id;
+  $("fFolder").value = occ.folder;
+  $("fStart").value = occ.startDate || "";
+  $("fEnd").value = occ.endDate || occ.startDate || "";
+  $("fRepeat").checked = Boolean(occ.repeatYearly);
+  $("deleteBtn").disabled = false;
+  setThemeForm(occ.theme);
+  updateValiditySummary();
+  renderSidebar();
+  renderIcons();
+}
+
+function startNewOccasion() {
+  isNew = true; currentId = null;
+  const today = new Date().toISOString().slice(0, 10);
+  $("editorTitle").textContent = "New Occasion";
+  $("fName").value = "";
+  $("fId").value = "";
+  $("fFolder").value = "";
+  $("fStart").value = today;
+  $("fEnd").value = today;
+  $("fRepeat").checked = false;
+  $("deleteBtn").disabled = true;
+  setThemeForm(state.defaultTheme);
+  updateValiditySummary();
+  renderSidebar();
+  renderIcons();
+  $("fName").focus();
+}
+
+$("fName").oninput = () => {
+  if (isNew) {
+    const s = slugify($("fName").value);
+    $("fId").value = s;
+    $("fFolder").value = s;
+  }
+};
+$("fStart").onchange = () => {
+  if (!$("fEnd").value || $("fEnd").value < $("fStart").value) $("fEnd").value = $("fStart").value;
+  updateValiditySummary();
+};
+$("fEnd").onchange = updateValiditySummary;
+$("fRepeat").onchange = updateValiditySummary;
+$("tPageGradient").oninput = updatePreview;
+$("tBgOpacity").oninput = updatePreview;
+$("copyThemeFrom").onchange = e => {
+  const src = state.occasions.find(o => o.id === e.target.value);
+  if (src) {
+    const copy = { ...src.theme, backgroundImage: readThemeForm().backgroundImage };
+    setThemeForm(copy);
+    toast(`Copied theme palette from ${src.name}`);
+  }
+  e.target.value = "";
+};
+
+$("newBtn").onclick = startNewOccasion;
+$("saveBtn").onclick = async () => {
+  try {
+    const payload = {
+      previousId: isNew ? null : currentId,
+      name: $("fName").value.trim(),
+      id: $("fId").value.trim(),
+      folder: $("fFolder").value.trim(),
+      startDate: $("fStart").value,
+      endDate: $("fEnd").value || $("fStart").value,
+      repeatYearly: $("fRepeat").checked,
+      theme: readThemeForm(),
+    };
+    const data = await api("/api/occasions", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload),
+    });
+    state.occasions = data.occasions; state.git = data.git;
+    selectOccasion(data.occasion.id);
+    toast(`Saved "${data.occasion.name}" to occasions.json`);
+  } catch (e) { toast(e.message, true); }
+};
+
+$("deleteBtn").onclick = async () => {
+  if (isNew || !currentId) return;
+  const occ = state.occasions.find(o => o.id === currentId);
+  if (!confirm(`Remove "${occ?.name}" from occasions.json?`)) return;
+  const delFiles = confirm(`Also delete folder "${occ?.folder}" and its files from disk?`);
+  try {
+    const data = await api(`/api/occasions/${encodeURIComponent(currentId)}?deleteFolder=${delFiles ? 1 : 0}`, { method: "DELETE" });
+    state.occasions = data.occasions; state.git = data.git;
+    if (state.occasions.length) selectOccasion(state.occasions[0].id);
+    else startNewOccasion();
+    toast("Occasion removed");
+  } catch (e) { toast(e.message, true); }
+};
+
+$("singleInput").onchange = e => {
+  const file = e.target.files?.[0];
+  if (file && activeUploadRole) uploadSingleIcon(activeUploadRole, file);
+};
+$("bulkDrop").onclick = () => $("bulkInput").click();
+$("bulkInput").onchange = e => handleBulkFiles(e.target.files);
+$("bulkDrop").ondragover = e => { e.preventDefault(); $("bulkDrop").classList.add("drag"); };
+$("bulkDrop").ondragleave = () => $("bulkDrop").classList.remove("drag");
+$("bulkDrop").ondrop = e => { e.preventDefault(); $("bulkDrop").classList.remove("drag"); handleBulkFiles(e.dataTransfer.files); };
+
+$("uploadBgBtn").onclick = () => {
+  if (isNew) return toast("Save the occasion first.", true);
+  $("bgFileInput").value = ""; $("bgFileInput").click();
+};
+$("bgFileInput").onchange = async e => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  try {
+    const data = await api(`/api/occasions/${encodeURIComponent(currentId)}/background?filename=${encodeURIComponent(file.name)}`, {
+      method: "POST", body: file,
+    });
+    state.occasions = data.occasions; state.git = data.git;
+    selectOccasion(currentId);
+    toast(`Uploaded background image: ${data.filename}`);
+  } catch (err) { toast(err.message, true); }
+};
+$("clearBgBtn").onclick = async () => {
+  if (isNew || !currentId) return;
+  try {
+    const data = await api(`/api/occasions/${encodeURIComponent(currentId)}/background`, { method: "DELETE" });
+    state.occasions = data.occasions; state.git = data.git;
+    selectOccasion(currentId);
+    toast("Background image removed");
+  } catch (err) { toast(err.message, true); }
+};
+
+$("pushBtn").onclick = async () => {
+  const btn = $("pushBtn");
+  btn.disabled = true; btn.textContent = "Pushing…";
+  try {
+    const data = await api("/api/git/push", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: "Update occasions, icons and themes via Icon Studio" }),
+    });
+    state.git = data.git; renderSidebar();
+    toast("Pushed to GitHub! " + (data.push || ""));
+  } catch (e) { toast("Push failed: " + e.message, true); }
+  finally { btn.disabled = false; btn.textContent = "⬆ Commit & Push to GitHub"; }
+};
+
+async function init() {
+  buildThemeFields();
+  state = await api("/api/state");
+  renderSidebar();
+  if (state.occasions.length) selectOccasion(state.occasions[0].id);
+  else startNewOccasion();
+}
+init().catch(e => toast(e.message, true));
+</script>
+</body>
+</html>
