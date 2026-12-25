@@ -4,26 +4,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mr. Bean · Icon Studio</title>
+<link rel="icon" id="pageFavicon" href="/asset/general/favicon.png">
 <style>
   :root {
-    --bg: #000000;
-    --surface: rgba(28, 28, 30, 0.78);
-    --surface-solid: #1c1c1e;
-    --elevated: #2c2c2e;
-    --fill: rgba(120, 120, 128, 0.22);
-    --fill-hover: rgba(120, 120, 128, 0.34);
-    --hairline: rgba(255, 255, 255, 0.09);
+    --surface: rgba(24, 24, 27, 0.72);
+    --surface-2: rgba(36, 36, 40, 0.65);
+    --fill: rgba(255, 255, 255, 0.08);
+    --fill-hover: rgba(255, 255, 255, 0.14);
+    --hairline: rgba(255, 255, 255, 0.085);
     --hairline-strong: rgba(255, 255, 255, 0.16);
     --text: #f5f5f7;
     --text-2: #a1a1a6;
     --text-3: #6e6e73;
     --blue: #0a84ff;
-    --blue-hover: #409cff;
+    --blue-hover: #3b9eff;
     --green: #30d158;
+    --yellow: #ffd60a;
     --red: #ff453a;
-    --radius-lg: 20px;
-    --radius-md: 14px;
-    --radius-sm: 10px;
+    --ambient: #0a84ff;
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
   * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
@@ -32,37 +30,54 @@
     margin: 0;
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
     background:
-      radial-gradient(900px 540px at 15% -10%, rgba(10, 132, 255, 0.16), transparent 60%),
-      radial-gradient(700px 460px at 90% 0%, rgba(191, 90, 242, 0.11), transparent 55%),
-      #09090b;
+      radial-gradient(960px 580px at 22% -12%, color-mix(in srgb, var(--ambient) 22%, transparent), transparent 62%),
+      radial-gradient(760px 520px at 88% 4%, rgba(191, 90, 242, 0.12), transparent 58%),
+      #070709;
     color: var(--text);
     display: grid;
-    grid-template-columns: 272px 1fr;
+    grid-template-columns: 280px 1fr;
     overflow: hidden;
+    transition: background 0.4s var(--ease);
   }
 
   /* Frosted macOS Sidebar */
   aside {
-    background: rgba(22, 22, 25, 0.72);
-    backdrop-filter: blur(28px) saturate(180%);
-    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    background: rgba(18, 18, 21, 0.78);
+    backdrop-filter: blur(32px) saturate(190%);
+    -webkit-backdrop-filter: blur(32px) saturate(190%);
     border-right: 1px solid var(--hairline);
-    padding: 20px 14px 16px;
+    padding: 18px 14px 16px;
     display: flex;
     flex-direction: column;
     gap: 14px;
     height: 100vh;
     overflow: hidden;
   }
-  .brand { padding: 4px 8px 2px; display: flex; align-items: center; justify-content: space-between; }
-  .brand-title { font-size: 16px; font-weight: 650; letter-spacing: -0.02em; }
-  .brand-sub { font-size: 11px; color: var(--text-3); margin-top: 2px; }
+  .brand {
+    padding: 4px 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .brand-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    flex-shrink: 0;
+  }
+  .brand-title { font-size: 15px; font-weight: 680; letter-spacing: -0.02em; }
+  .brand-sub { font-size: 11px; color: var(--text-3); margin-top: 1px; }
 
   .btn {
     appearance: none;
     border: 0;
     border-radius: 999px;
-    padding: 8px 15px;
+    padding: 8px 16px;
     font: inherit;
     font-size: 13px;
     font-weight: 560;
@@ -74,62 +89,64 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
-    transition: background 0.18s var(--ease), transform 0.14s var(--ease), opacity 0.18s;
+    transition: background 0.16s var(--ease), transform 0.12s var(--ease), opacity 0.16s;
   }
   .btn:hover:not(:disabled) { background: var(--fill-hover); }
   .btn:active:not(:disabled) { transform: scale(0.97); }
   .btn:disabled { opacity: 0.42; cursor: not-allowed; }
-  .btn-primary { background: var(--blue); color: #fff; }
+  .btn-primary { background: var(--blue); color: #fff; box-shadow: 0 4px 14px rgba(10, 132, 255, 0.32); }
   .btn-primary:hover:not(:disabled) { background: var(--blue-hover); }
-  .btn-ghost { background: transparent; color: var(--text-2); padding: 6px 10px; }
-  .btn-ghost:hover:not(:disabled) { background: var(--fill); color: var(--text); }
-  .btn-danger { background: rgba(255, 69, 58, 0.14); color: var(--red); }
+  .btn-green { background: rgba(48, 209, 88, 0.18); color: #5ce882; border: 1px solid rgba(48, 209, 88, 0.3); }
+  .btn-green:hover:not(:disabled) { background: rgba(48, 209, 88, 0.28); }
+  .btn-danger { background: rgba(255, 69, 58, 0.13); color: var(--red); }
   .btn-danger:hover:not(:disabled) { background: rgba(255, 69, 58, 0.24); }
-  .btn-icon { width: 30px; height: 30px; padding: 0; border-radius: 50%; font-size: 17px; }
+  .btn-icon { width: 30px; height: 30px; padding: 0; border-radius: 50%; font-size: 18px; line-height: 1; }
 
   .occ-list {
     flex: 1;
     overflow-y: auto;
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 4px;
     padding-right: 2px;
   }
   .occ-list::-webkit-scrollbar { width: 5px; }
-  .occ-list::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 99px; }
+  .occ-list::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); border-radius: 99px; }
 
   .occ-row {
     width: 100%;
     text-align: left;
-    border: 0;
+    border: 1px solid transparent;
     background: transparent;
     color: var(--text);
-    padding: 9px 11px;
-    border-radius: 12px;
+    padding: 8px 10px;
+    border-radius: 13px;
     cursor: pointer;
     display: flex;
     align-items: center;
-    gap: 10px;
-    transition: background 0.16s var(--ease);
+    gap: 11px;
+    transition: background 0.16s var(--ease), border-color 0.16s;
   }
-  .occ-row:hover { background: rgba(255, 255, 255, 0.06); }
-  .occ-row.active { background: rgba(10, 132, 255, 0.22); }
-  .occ-dot {
-    width: 28px;
-    height: 28px;
-    border-radius: 9px;
+  .occ-row:hover { background: rgba(255, 255, 255, 0.055); }
+  .occ-row.active {
+    background: rgba(255, 255, 255, 0.11);
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.24);
+  }
+  .occ-thumb {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
     flex-shrink: 0;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    display: grid;
-    place-items: center;
-    font-size: 13px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    background: rgba(0, 0, 0, 0.4);
+    border: 1.5px solid rgba(255, 255, 255, 0.18);
   }
   .occ-copy { min-width: 0; flex: 1; }
-  .occ-name { font-size: 13.5px; font-weight: 560; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -0.01em; }
+  .occ-name { font-size: 13.5px; font-weight: 590; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -0.01em; }
   .occ-meta { font-size: 11px; color: var(--text-2); margin-top: 2px; display: flex; gap: 6px; align-items: center; }
-  .pill { font-size: 10px; padding: 1px 6px; border-radius: 99px; background: rgba(255,255,255,0.09); color: var(--text-2); }
-  .pill.once { background: rgba(48, 209, 88, 0.16); color: var(--green); }
+  .pill { font-size: 10px; padding: 1px 6px; border-radius: 99px; background: rgba(255, 255, 255, 0.09); color: var(--text-2); font-weight: 500; }
+  .pill.once { background: rgba(48, 209, 88, 0.16); color: #5ce882; }
 
   .sidebar-footer {
     border-top: 1px solid var(--hairline);
@@ -138,17 +155,15 @@
     flex-direction: column;
     gap: 8px;
   }
-  .git-note { font-size: 11.5px; color: var(--text-2); padding: 0 4px; display: flex; align-items: center; gap: 6px; }
+  .git-note { font-size: 11.5px; color: var(--text-2); padding: 0 4px; display: flex; align-items: center; gap: 7px; }
   .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
-  .status-dot.dirty { background: #ffd60a; }
+  .status-dot.dirty { background: var(--yellow); box-shadow: 0 0 8px rgba(255, 214, 10, 0.6); }
 
-  /* Main Scroll Canvas */
-  main {
-    height: 100vh;
-    overflow-y: auto;
-    padding: 26px 36px 72px;
-  }
-  .container { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+  /* Main Canvas */
+  main { height: 100vh; overflow-y: auto; padding: 24px 36px 80px; }
+  main::-webkit-scrollbar { width: 7px; }
+  main::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); border-radius: 99px; }
+  .container { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
 
   .header {
     display: flex;
@@ -157,45 +172,31 @@
     gap: 16px;
     flex-wrap: wrap;
   }
-  .header h1 { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -0.03em; }
-  .header-sub { font-size: 13px; color: var(--text-2); margin-top: 4px; }
-  .header-actions { display: flex; align-items: center; gap: 8px; }
-
-  /* Apple Segmented Control */
-  .segments {
-    display: inline-flex;
-    background: rgba(118, 118, 128, 0.2);
-    padding: 3px;
-    border-radius: 12px;
-    align-self: flex-start;
-  }
-  .seg {
-    border: 0;
-    background: transparent;
-    color: var(--text-2);
-    padding: 7px 18px;
-    border-radius: 9px;
-    font: inherit;
-    font-size: 13px;
-    font-weight: 560;
+  .header-left { display: flex; align-items: center; gap: 14px; }
+  .header-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255, 255, 255, 0.24);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     cursor: pointer;
-    transition: background 0.18s var(--ease), color 0.18s;
+    transition: transform 0.18s var(--ease);
   }
-  .seg.active {
-    background: rgba(255, 255, 255, 0.14);
-    color: var(--text);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
-  }
+  .header-avatar:hover { transform: scale(1.06); }
+  .header h1 { margin: 0; font-size: 28px; font-weight: 720; letter-spacing: -0.03em; }
+  .header-sub { font-size: 13px; color: var(--text-2); margin-top: 3px; }
+  .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
   /* Glass Card */
   .card {
     background: var(--surface);
-    backdrop-filter: blur(22px);
-    -webkit-backdrop-filter: blur(22px);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
     border: 1px solid var(--hairline);
-    border-radius: var(--radius-lg);
+    border-radius: 22px;
     padding: 22px;
-    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
+    box-shadow: 0 16px 44px rgba(0, 0, 0, 0.32);
   }
   .card-head {
     display: flex;
@@ -205,24 +206,138 @@
     margin-bottom: 16px;
     flex-wrap: wrap;
   }
-  .card-title { font-size: 15px; font-weight: 640; letter-spacing: -0.015em; }
+  .card-title { font-size: 16px; font-weight: 660; letter-spacing: -0.02em; }
   .card-hint { font-size: 12.5px; color: var(--text-2); }
 
-  .hidden { display: none !important; }
+  /* LIVE MR. BEAN APP STAGE (Apple Device Window Mockup) */
+  .stage-window {
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.52);
+    position: relative;
+  }
+  .stage-chrome {
+    height: 34px;
+    background: rgba(18, 18, 22, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 14px;
+    font-size: 11.5px;
+    color: var(--text-2);
+  }
+  .dots { display: flex; gap: 7px; }
+  .dots i { width: 11px; height: 11px; border-radius: 50%; display: block; }
+  .dots i:nth-child(1) { background: #ff5f57; }
+  .dots i:nth-child(2) { background: #febc2e; }
+  .dots i:nth-child(3) { background: #28c840; }
 
-  /* Clean Apple Form Rows */
-  .form-grid {
+  .stage-body {
+    position: relative;
+    padding: 20px 24px 24px;
+    overflow: hidden;
+    transition: background 0.3s var(--ease);
+  }
+  .stage-bg-img {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    pointer-events: none;
+  }
+  .stage-inner { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 14px; }
+
+  .pv-brand-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .pv-brand-left { display: flex; align-items: center; gap: 11px; }
+  .pv-clickable {
+    cursor: pointer;
+    position: relative;
+    border-radius: 10px;
+    transition: transform 0.15s var(--ease), box-shadow 0.15s;
+  }
+  .pv-clickable:hover { transform: scale(1.08); box-shadow: 0 0 0 2px #fff; }
+  .pv-logo { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; display: block; }
+  .pv-app-name { font-size: 19px; font-weight: 740; letter-spacing: -0.02em; display: flex; align-items: center; gap: 6px; }
+  .pv-app-sub { font-size: 11px; opacity: 0.72; }
+  .pv-settings-btn {
+    width: 40px; height: 40px; border-radius: 12px; padding: 5px;
+    display: grid; place-items: center;
+  }
+  .pv-settings-btn img { width: 28px; height: 28px; object-fit: contain; }
+
+  .pv-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    flex-wrap: wrap;
+  }
+  .pv-search {
+    flex: 1;
+    min-width: 180px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 12.5px;
+  }
+  .pv-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+  .pv-tab img { width: 24px; height: 24px; object-fit: contain; }
+
+  .pv-cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 14px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+  .pv-card {
+    border-radius: 14px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .pv-card-thumb {
+    height: 76px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    overflow: hidden;
+  }
+  .pv-card-thumb img { width: 42px; height: 42px; object-fit: contain; }
+  .pv-card-btn {
+    text-align: center;
+    padding: 6px 8px;
+    border-radius: 9px;
+    font-size: 11.5px;
+    font-weight: 650;
+  }
+
+  /* Schedule + AI Theme Two-Column Split */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 18px;
   }
   .field { display: flex; flex-direction: column; gap: 6px; }
-  .field span { font-size: 12px; font-weight: 500; color: var(--text-2); }
+  .field span { font-size: 12px; font-weight: 520; color: var(--text-2); }
+  .date-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   input[type="text"], input[type="date"], textarea, select {
-    background: rgba(0, 0, 0, 0.34);
+    background: rgba(0, 0, 0, 0.38);
     border: 1px solid var(--hairline-strong);
     color: var(--text);
-    border-radius: var(--radius-sm);
+    border-radius: 11px;
     padding: 10px 12px;
     font: inherit;
     font-size: 13.5px;
@@ -231,226 +346,186 @@
   }
   input:focus, textarea:focus, select:focus {
     border-color: var(--blue);
-    box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.25);
+    box-shadow: 0 0 0 3px rgba(10, 132, 255, 0.24);
   }
 
-  /* iOS Toggle Switch */
+  /* iOS Switch */
   .switch-row {
-    margin-top: 16px;
-    padding-top: 16px;
-    border-top: 1px solid var(--hairline);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-  }
-  .switch-label strong { display: block; font-size: 14px; font-weight: 560; }
-  .switch-label span { font-size: 12px; color: var(--text-2); }
-  .switch {
-    position: relative;
-    width: 48px;
-    height: 28px;
-    flex-shrink: 0;
-  }
-  .switch input { opacity: 0; width: 0; height: 0; }
-  .slider {
-    position: absolute;
-    inset: 0;
-    background: rgba(120, 120, 128, 0.38);
-    border-radius: 99px;
-    cursor: pointer;
-    transition: background 0.22s var(--ease);
-  }
-  .slider::before {
-    content: "";
-    position: absolute;
-    width: 22px;
-    height: 22px;
-    left: 3px;
-    top: 3px;
-    background: #fff;
-    border-radius: 50%;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
-    transition: transform 0.22s var(--ease);
-  }
-  .switch input:checked + .slider { background: var(--green); }
-  .switch input:checked + .slider::before { transform: translateX(20px); }
-
-  /* Live App Preview */
-  .preview {
-    border-radius: 16px;
-    padding: 20px;
-    border: 1px solid var(--hairline-strong);
-    position: relative;
-    overflow: hidden;
-    margin-bottom: 18px;
-    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
-  }
-  .preview-bg-img {
-    position: absolute;
-    inset: 0;
-    background-size: cover;
-    background-position: center;
-    pointer-events: none;
-  }
-  .preview-inner { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 14px; }
-  .pv-top { display: flex; align-items: center; justify-content: space-between; }
-  .pv-brand { display: flex; align-items: center; gap: 10px; font-weight: 680; font-size: 16px; letter-spacing: -0.02em; }
-  .pv-brand img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
-  .pv-bar { display: flex; gap: 8px; align-items: center; padding: 10px; border-radius: 12px; }
-  .pv-input { flex: 1; padding: 8px 12px; border-radius: 8px; font-size: 12.5px; }
-  .pv-pill { padding: 7px 14px; border-radius: 9px; font-size: 12px; font-weight: 600; }
-
-  /* ChatGPT Theme Workflow Box */
-  .ai-box {
-    background: linear-gradient(145deg, rgba(10, 132, 255, 0.12), rgba(191, 90, 242, 0.08));
-    border: 1px solid rgba(10, 132, 255, 0.28);
-    border-radius: 16px;
-    padding: 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .ai-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-  .ai-top strong { font-size: 14.5px; font-weight: 640; }
-  .ai-top p { margin: 2px 0 0; font-size: 12.5px; color: var(--text-2); }
-  .ai-paste {
-    width: 100%;
-    min-height: 82px;
-    resize: vertical;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 12px;
-    line-height: 1.5;
-  }
-  .ai-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
-
-  /* Optional Manual Tweak Drawer */
-  details.tweak {
-    margin-top: 16px;
-    border-top: 1px solid var(--hairline);
-    padding-top: 14px;
-  }
-  details.tweak summary {
-    cursor: pointer;
-    font-size: 13px;
-    font-weight: 560;
-    color: var(--text-2);
-    list-style: none;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  details.tweak summary:hover { color: var(--text); }
-  .color-grid {
     margin-top: 14px;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
-    gap: 10px;
-  }
-  .swatch-input {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(0, 0, 0, 0.28);
-    border: 1px solid var(--hairline);
-    border-radius: 10px;
-    padding: 6px 8px;
-  }
-  .swatch-input input[type="color"] {
-    width: 26px; height: 26px; border: 0; border-radius: 7px; background: transparent; padding: 0; cursor: pointer; flex-shrink: 0;
-  }
-  .swatch-input input[type="text"] {
-    border: 0; background: transparent; padding: 2px 0; font-size: 12px; width: 100%; font-family: ui-monospace, monospace;
-  }
-  .swatch-input input[type="text"]:focus { box-shadow: none; }
-
-  .bg-row {
-    margin-top: 16px;
-    padding-top: 16px;
+    padding-top: 14px;
     border-top: 1px solid var(--hairline);
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 14px;
+  }
+  .switch-label strong { display: block; font-size: 13.5px; font-weight: 590; }
+  .switch-label span { font-size: 11.5px; color: var(--text-2); }
+  .switch { position: relative; width: 46px; height: 27px; flex-shrink: 0; }
+  .switch input { opacity: 0; width: 0; height: 0; }
+  .slider { position: absolute; inset: 0; background: rgba(120, 120, 128, 0.4); border-radius: 99px; cursor: pointer; transition: background 0.22s var(--ease); }
+  .slider::before {
+    content: ""; position: absolute; width: 21px; height: 21px; left: 3px; top: 3px;
+    background: #fff; border-radius: 50%; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    transition: transform 0.22s var(--ease);
+  }
+  .switch input:checked + .slider { background: var(--green); }
+  .switch input:checked + .slider::before { transform: translateX(19px); }
+
+  /* Apple Intelligence-Style ChatGPT Theme Card */
+  .ai-card {
+    background:
+      linear-gradient(145deg, rgba(10, 132, 255, 0.13), rgba(191, 90, 242, 0.09) 55%, rgba(255, 159, 10, 0.06)),
+      var(--surface);
+    border: 1px solid rgba(100, 175, 255, 0.26);
+  }
+  .ai-steps { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+  .ai-paste {
+    width: 100%;
+    min-height: 78px;
+    resize: vertical;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .ai-bottom {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
     flex-wrap: wrap;
   }
 
-  /* Simple Icon Dropzone & Apple Tiles */
+  details.tweak { margin-top: 12px; border-top: 1px solid var(--hairline); padding-top: 12px; }
+  details.tweak summary { cursor: pointer; font-size: 12.5px; font-weight: 560; color: var(--text-2); list-style: none; }
+  details.tweak summary:hover { color: var(--text); }
+  .color-grid {
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 8px;
+  }
+  .swatch-input {
+    display: flex; align-items: center; gap: 7px;
+    background: rgba(0, 0, 0, 0.34); border: 1px solid var(--hairline);
+    border-radius: 10px; padding: 5px 8px;
+  }
+  .swatch-input input[type="color"] { width: 24px; height: 24px; border: 0; border-radius: 6px; background: transparent; padding: 0; cursor: pointer; }
+  .swatch-input input[type="text"] { border: 0; background: transparent; padding: 2px 0; font-size: 11.5px; width: 100%; font-family: ui-monospace, monospace; }
+  .swatch-input input[type="text"]:focus { box-shadow: none; }
+
+  /* Icons Section */
+  .filter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .pills { display: flex; gap: 6px; flex-wrap: wrap; }
+  .fpill {
+    border: 0;
+    background: var(--fill);
+    color: var(--text-2);
+    padding: 6px 13px;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 560;
+    cursor: pointer;
+    transition: background 0.16s, color 0.16s;
+  }
+  .fpill:hover { background: var(--fill-hover); color: var(--text); }
+  .fpill.active { background: var(--text); color: #09090b; }
+
   .dropzone {
     border: 1.5px dashed rgba(255, 255, 255, 0.18);
     border-radius: 16px;
-    padding: 20px;
-    text-align: center;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
     cursor: pointer;
     background: rgba(255, 255, 255, 0.025);
-    transition: border-color 0.18s, background 0.18s;
+    transition: border-color 0.16s, background 0.16s;
     margin-bottom: 18px;
+    flex-wrap: wrap;
   }
-  .dropzone:hover, .dropzone.drag {
-    border-color: var(--blue);
-    background: rgba(10, 132, 255, 0.08);
-  }
-  .dropzone strong { display: block; font-size: 14px; margin-bottom: 4px; }
+  .dropzone:hover, .dropzone.drag { border-color: var(--blue); background: rgba(10, 132, 255, 0.1); }
+  .dropzone strong { font-size: 13.5px; display: block; }
   .dropzone span { font-size: 12px; color: var(--text-2); }
 
-  .group-label {
-    font-size: 11.5px;
-    font-weight: 600;
-    color: var(--text-3);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    margin: 18px 0 10px;
-  }
   .icon-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
-    gap: 10px;
+    grid-template-columns: repeat(auto-fill, minmax(144px, 1fr));
+    gap: 12px;
   }
   .tile {
     position: relative;
     background: rgba(255, 255, 255, 0.035);
     border: 1px solid var(--hairline);
-    border-radius: 16px;
-    padding: 14px 10px 12px;
+    border-radius: 18px;
+    padding: 16px 10px 13px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 8px;
+    gap: 9px;
     text-align: center;
     cursor: pointer;
-    transition: transform 0.16s var(--ease), background 0.16s, border-color 0.16s;
+    transition: transform 0.18s var(--ease), background 0.18s, border-color 0.18s, box-shadow 0.18s;
   }
-  .tile:hover { background: rgba(255, 255, 255, 0.07); border-color: var(--hairline-strong); transform: translateY(-1px); }
-  .tile.drag { border-color: var(--blue); background: rgba(10, 132, 255, 0.14); }
-  .tile.set { border-color: rgba(48, 209, 88, 0.35); }
+  .tile:hover {
+    background: rgba(255, 255, 255, 0.075);
+    border-color: rgba(255, 255, 255, 0.22);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.34);
+  }
+  .tile.drag { border-color: var(--blue); background: rgba(10, 132, 255, 0.16); transform: scale(1.02); }
+  .tile.set::after {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 8px rgba(48, 209, 88, 0.7);
+  }
   .tile-img {
-    width: 52px;
-    height: 52px;
-    border-radius: 13px;
-    background: rgba(0, 0, 0, 0.36);
+    width: 72px;
+    height: 72px;
+    border-radius: 18px;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.07);
     display: grid;
     place-items: center;
     overflow: hidden;
     padding: 6px;
   }
-  .tile-img img { max-width: 100%; max-height: 100%; object-fit: contain; }
-  .tile-name { font-size: 12px; font-weight: 560; line-height: 1.25; }
-  .tile-role { font-size: 10.5px; color: var(--text-3); font-family: ui-monospace, monospace; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tile-img img { width: 100%; height: 100%; object-fit: contain; }
+  .tile-name { font-size: 12.5px; font-weight: 590; line-height: 1.2; letter-spacing: -0.01em; }
+  .tile-role {
+    font-size: 10.5px;
+    color: var(--text-3);
+    font-family: ui-monospace, monospace;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
   .tile-reset {
     position: absolute;
-    top: 7px;
-    right: 7px;
+    top: 8px;
+    right: 8px;
     width: 22px;
     height: 22px;
     border-radius: 50%;
     border: 0;
-    background: rgba(0, 0, 0, 0.55);
+    background: rgba(0, 0, 0, 0.6);
     color: var(--text-2);
     font-size: 13px;
     display: grid;
@@ -462,57 +537,66 @@
   .tile:hover .tile-reset { opacity: 1; }
   .tile-reset:hover { background: var(--red); color: #fff; }
 
-  /* Floating Apple Toast */
   .toast {
     position: fixed;
     bottom: 24px;
     left: 50%;
     transform: translateX(-50%) translateY(16px);
-    background: rgba(36, 36, 40, 0.92);
-    backdrop-filter: blur(20px);
+    background: rgba(32, 32, 36, 0.94);
+    backdrop-filter: blur(22px);
     border: 1px solid var(--hairline-strong);
-    padding: 10px 18px;
+    padding: 11px 20px;
     border-radius: 999px;
     font-size: 13px;
-    font-weight: 500;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    font-weight: 520;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
     z-index: 100;
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-  .toast.err { border-color: rgba(255, 69, 58, 0.5); color: #ff9a94; }
+  .toast.err { border-color: rgba(255, 69, 58, 0.55); color: #ff9a94; }
 
+  @media (max-width: 960px) {
+    .two-col { grid-template-columns: 1fr; }
+    .pv-cards { grid-template-columns: repeat(2, 1fr); }
+  }
   @media (max-width: 820px) {
     body { grid-template-columns: 1fr; overflow: auto; }
     aside { height: auto; border-right: 0; border-bottom: 1px solid var(--hairline); }
-    main { height: auto; padding: 20px 16px 60px; }
+    main { height: auto; padding: 18px 14px 64px; }
   }
 </style>
 </head>
 <body>
   <aside>
     <div class="brand">
-      <div>
-        <div class="brand-title">Icon Studio</div>
-        <div class="brand-sub">Mr. Bean Icon Space</div>
+      <div class="brand-left">
+        <img class="brand-avatar" src="/asset/general/favicon.png" alt="Mr. Bean">
+        <div>
+          <div class="brand-title">Mr. Bean Studio</div>
+          <div class="brand-sub">Icons &amp; Themes</div>
+        </div>
       </div>
       <button class="btn btn-primary btn-icon" id="newBtn" title="New Occasion">+</button>
     </div>
     <div class="occ-list" id="occList"></div>
     <div class="sidebar-footer">
-      <div class="git-note"><span class="status-dot" id="gitDot"></span><span id="gitStat">Synced</span></div>
-      <button class="btn btn-primary" id="pushBtn">Push to GitHub</button>
+      <div class="git-note"><span class="status-dot" id="gitDot"></span><span id="gitStat">Synced with GitHub</span></div>
+      <button class="btn btn-green" id="pushBtn">⬆ Push to GitHub</button>
     </div>
   </aside>
 
   <main>
     <div class="container">
       <div class="header">
-        <div>
-          <h1 id="editorTitle">Icon Studio</h1>
-          <div class="header-sub" id="validitySummary">Select or create an occasion</div>
+        <div class="header-left">
+          <img class="header-avatar" id="headerAvatar" src="/asset/general/favicon.png" alt="Occasion Mr. Bean" title="Click to change favicon">
+          <div>
+            <h1 id="editorTitle">Mr. Bean Studio</h1>
+            <div class="header-sub" id="validitySummary">Select or create an occasion</div>
+          </div>
         </div>
         <div class="header-actions">
           <button class="btn btn-danger" id="deleteBtn">Delete</button>
@@ -520,118 +604,155 @@
         </div>
       </div>
 
-      <div class="segments" role="tablist">
-        <button class="seg active" data-tab="theme">Theme &amp; Schedule</button>
-        <button class="seg" data-tab="icons">Icons (<span id="iconCount">0/31</span>)</button>
-      </div>
+      <!-- LIVE INTERACTIVE MR. BEAN GALLERY PREVIEW -->
+      <section class="stage-window">
+        <div class="stage-chrome">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <span>Live Mr. Bean Preview · Click any icon to replace it</span>
+          <span id="stageBadge">Default</span>
+        </div>
+        <div class="stage-body" id="stageBody">
+          <div class="stage-bg-img" id="previewBgImg"></div>
+          <div class="stage-inner">
+            <div class="pv-brand-row">
+              <div class="pv-brand-left">
+                <div class="pv-clickable" data-quick-role="favicon.png" title="Click to change App Logo / Favicon">
+                  <img class="pv-logo" id="pvFavicon" src="/asset/general/favicon.png" alt="Mr. Bean">
+                </div>
+                <div>
+                  <div class="pv-app-name"><span>Mr. bean</span> <span id="pvMark">✦</span></div>
+                  <div class="pv-app-sub">Telegram backup · saved in this browser</div>
+                </div>
+              </div>
+              <div class="pv-settings-btn pv-clickable" id="pvSettingsWrap" data-quick-role="settings-closed.png" title="Click to change Settings icon">
+                <img id="pvSettings" src="/asset/general/settings-closed.png" alt="Settings">
+              </div>
+            </div>
 
-      <!-- TAB 1: SCHEDULE + CHATGPT THEME -->
-      <div id="tabTheme">
-        <section class="card" style="margin-bottom:20px;">
+            <div class="pv-toolbar" id="pvToolbar">
+              <div class="pv-search" id="pvSearch">File name or folder path · photo / video / PDF…</div>
+              <div class="pv-tab pv-clickable" id="pvGalleryTab" data-quick-role="gallery-icon.png" title="Click to change Gallery icon">
+                <img id="pvGallery" src="/asset/general/gallery-icon.png" alt="Gallery"><span>Gallery</span>
+              </div>
+              <div class="pv-tab pv-clickable" id="pvLikesTab" data-quick-role="likes-icon.png" title="Click to change Likes icon">
+                <img id="pvLikes" src="/asset/general/likes-icon.png" alt="Likes"><span>Likes</span>
+              </div>
+              <div class="pv-tab pv-clickable" id="pvSyncTab" data-quick-role="sync-icon.png" title="Click to change Sync icon">
+                <img id="pvSync" src="/asset/general/sync-icon.png" alt="Sync">
+              </div>
+            </div>
+
+            <div class="pv-cards">
+              <div class="pv-card" id="pvCard1">
+                <div class="pv-card-thumb" id="pvThumb1">
+                  <img class="pv-clickable" id="pvFolder" data-quick-role="folder-icon.png" src="/asset/general/folder-icon.png" alt="Folder" title="Click to change Folder icon">
+                  <img class="pv-clickable" id="pvHidden" data-quick-role="hidden-icon.png" src="/asset/general/hidden-icon.png" alt="Hidden" title="Click to change Hidden icon">
+                </div>
+                <div class="pv-card-btn" id="pvBtn1">Full HD download</div>
+              </div>
+              <div class="pv-card" id="pvCard2">
+                <div class="pv-card-thumb" id="pvThumb2">
+                  <img class="pv-clickable" id="pvRecycle" data-quick-role="recycle-bin-icon.png" src="/asset/general/recycle-bin-icon.png" alt="Recycle Bin" title="Click to change Recycle Bin icon">
+                  <img class="pv-clickable" id="pvStorage" data-quick-role="storage-icon.png" src="/asset/general/storage-icon.png" alt="Storage" title="Click to change Storage icon">
+                </div>
+                <div class="pv-card-btn" id="pvBtn2">Full HD download</div>
+              </div>
+              <div class="pv-card" id="pvCard3">
+                <div class="pv-card-thumb" id="pvThumb3">
+                  <img class="pv-clickable" id="pvWaiting" data-quick-role="waiting.gif" src="/asset/general/waiting.gif" alt="Waiting GIF" title="Click to change Waiting GIF">
+                  <img class="pv-clickable" id="pvSyncGif" data-quick-role="mr-bean-sync-v2.gif" src="/asset/general/mr-bean-sync-v2.gif" alt="Sync GIF" title="Click to change Sync GIF">
+                </div>
+                <div class="pv-card-btn" id="pvBtn3">Full HD download</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCHEDULE + CHATGPT THEME -->
+      <div class="two-col">
+        <section class="card">
           <div class="card-head">
             <div class="card-title">Schedule</div>
-            <div class="card-hint">When this theme &amp; icons stay active (IST)</div>
+            <div class="card-hint">India Time (IST)</div>
           </div>
-          <div class="form-grid">
+          <div style="display:flex;flex-direction:column;gap:12px;">
             <label class="field"><span>Occasion Name</span><input type="text" id="fName" placeholder="e.g. Fauji"></label>
-            <label class="field"><span>Start Date</span><input type="date" id="fStart"></label>
-            <label class="field"><span>End Date</span><input type="date" id="fEnd"></label>
+            <div class="date-row">
+              <label class="field"><span>Start Date</span><input type="date" id="fStart"></label>
+              <label class="field"><span>End Date</span><input type="date" id="fEnd"></label>
+            </div>
           </div>
           <div class="switch-row">
             <div class="switch-label">
               <strong>Repeat every year</strong>
-              <span>Keep ON for festivals like Christmas; OFF for one-time events like Fauji</span>
+              <span>ON for Christmas · OFF for one-time events</span>
             </div>
             <label class="switch">
               <input type="checkbox" id="fRepeat">
               <span class="slider"></span>
             </label>
           </div>
-          <details class="tweak" style="margin-top:14px;">
+          <details class="tweak">
             <summary>Advanced ID &amp; Folder Name</summary>
-            <div class="form-grid" style="margin-top:12px;">
-              <label class="field"><span>Occasion ID (slug)</span><input type="text" id="fId" placeholder="fauji"></label>
-              <label class="field"><span>Folder Name in Repo</span><input type="text" id="fFolder" placeholder="fauji"></label>
+            <div class="date-row" style="margin-top:10px;">
+              <label class="field"><span>ID (slug)</span><input type="text" id="fId" placeholder="fauji"></label>
+              <label class="field"><span>Repo Folder</span><input type="text" id="fFolder" placeholder="fauji"></label>
             </div>
           </details>
         </section>
 
-        <section class="card">
+        <section class="card ai-card">
           <div class="card-head">
             <div>
-              <div class="card-title">Theme &amp; Background</div>
-              <div class="card-hint">Copy prompt → Paste ChatGPT reply → Done</div>
+              <div class="card-title">✨ Theme &amp; Gradient via ChatGPT</div>
+              <div class="card-hint">Copy prompt → Paste reply → Auto-applies live!</div>
             </div>
-            <select id="copyThemeFrom" style="max-width:190px;padding:6px 10px;font-size:12.5px;"><option value="">Use existing preset…</option></select>
+            <select id="copyThemeFrom" style="max-width:165px;padding:6px 10px;font-size:12px;"><option value="">Preset theme…</option></select>
           </div>
-
-          <div class="preview" id="themePreview">
-            <div class="preview-bg-img" id="previewBgImg"></div>
-            <div class="preview-inner">
-              <div class="pv-top">
-                <div class="pv-brand"><img id="previewLogo" src="/asset/general/favicon.png" alt=""> <span>Mr. bean</span> <span id="previewMark">✦</span></div>
-                <span class="pv-pill" id="previewSec">Settings</span>
-              </div>
-              <div class="pv-bar" id="previewBar">
-                <div class="pv-input" id="previewInput">Search photos, videos, PDFs…</div>
-                <span class="pv-pill" id="previewAcc">Gallery</span>
-              </div>
-            </div>
+          <div class="ai-steps">
+            <button type="button" class="btn btn-primary" id="copyPromptBtn">1. Copy Prompt for ChatGPT</button>
+            <button type="button" class="btn" id="applyPasteBtn">2. Apply Theme</button>
           </div>
-
-          <div class="ai-box">
-            <div class="ai-top">
-              <div>
-                <strong>✨ Generate Theme with ChatGPT</strong>
-                <p>No manual color picking — copy the prompt, send to ChatGPT, paste the reply below.</p>
-              </div>
-              <button type="button" class="btn btn-primary" id="copyPromptBtn">Copy ChatGPT Prompt</button>
-            </div>
-            <textarea class="ai-paste" id="aiPaste" placeholder="Paste ChatGPT's comma-separated theme line here (e.g. bg=#16110e, panel=#241b16, ..., pageGradient=linear-gradient(...))"></textarea>
-            <div class="ai-actions">
-              <span class="card-hint">Accepts comma-separated format or JSON</span>
-              <button type="button" class="btn" id="applyPasteBtn">Apply Theme</button>
-            </div>
-          </div>
-
-          <div class="bg-row">
-            <div>
-              <div style="font-size:13.5px;font-weight:560;">Background Photo (Optional)</div>
-              <div class="card-hint" id="bgStatus">None selected</div>
-            </div>
+          <textarea class="ai-paste" id="aiPaste" placeholder="Paste ChatGPT's reply here (comma-separated or JSON) — applies automatically on paste!"></textarea>
+          <div class="ai-bottom">
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
               <input type="file" id="bgFileInput" accept="image/*" style="display:none;">
-              <button type="button" class="btn" id="uploadBgBtn">Choose Image</button>
-              <button type="button" class="btn btn-danger" id="clearBgBtn">Remove</button>
+              <button type="button" class="btn" id="uploadBgBtn">🖼 Background Photo</button>
+              <button type="button" class="btn btn-danger" id="clearBgBtn" style="padding:6px 11px;font-size:12px;">Remove</button>
+              <span class="card-hint" id="bgStatus">None</span>
             </div>
           </div>
-
           <details class="tweak">
             <summary>Fine-tune colors manually (optional)</summary>
             <div class="color-grid" id="themeFields"></div>
-            <label class="field" style="margin-top:12px;">
-              <span>Page Gradient CSS</span>
-              <textarea id="tPageGradient" rows="2"></textarea>
-            </label>
-            <label class="field" style="margin-top:10px;">
-              <span>Background Photo Opacity (<span id="bgOpVal">0.25</span>)</span>
-              <input type="range" id="tBgOpacity" min="0.05" max="1" step="0.05" value="0.25">
-            </label>
+            <label class="field" style="margin-top:10px;"><span>Page Gradient CSS</span><textarea id="tPageGradient" rows="2"></textarea></label>
+            <label class="field" style="margin-top:8px;"><span>Background Photo Opacity (<span id="bgOpVal">0.25</span>)</span><input type="range" id="tBgOpacity" min="0.05" max="1" step="0.05" value="0.25"></label>
           </details>
         </section>
       </div>
 
-      <!-- TAB 2: SIMPLE ICON TILES -->
-      <div id="tabIcons" class="hidden">
-        <section class="card">
-          <div class="dropzone" id="bulkDrop">
-            <strong>Drop multiple icons here (or click to browse)</strong>
-            <span>Auto-matched to Mr. Bean components by filename — or click any tile below to replace one icon</span>
-            <input type="file" id="bulkInput" multiple accept="image/*" style="display:none;">
+      <!-- ALL 31 MR. BEAN COMPONENT ICONS -->
+      <section class="card">
+        <div class="filter-bar">
+          <div>
+            <div class="card-title">Mr. Bean App Icons (<span id="iconCount">0/31</span>)</div>
+            <div class="card-hint">Click any Mr. Bean tile or drag an image onto it to replace</div>
           </div>
-          <div id="iconGroups"></div>
-        </section>
-      </div>
+          <div class="pills" id="groupPills"></div>
+        </div>
+
+        <div class="dropzone" id="bulkDrop">
+          <div>
+            <strong>Bulk Drop Icons Here</strong>
+            <span>Drop multiple PNG / WebP / GIF files — auto-matched by filename (e.g. <code>favicon.png</code>, <code>sync-icon.webp</code>, <code>waiting.gif</code>)</span>
+          </div>
+          <span class="btn">Choose Files</span>
+          <input type="file" id="bulkInput" multiple accept="image/*" style="display:none;">
+        </div>
+
+        <div class="icon-grid" id="iconGrid"></div>
+      </section>
     </div>
   </main>
 
@@ -643,6 +764,8 @@ let state = { roles: [], occasions: [], defaultTheme: {}, git: { changes: [] } }
 let currentId = null;
 let isNew = false;
 let activeUploadRole = null;
+let activeGroup = "All";
+let cacheBust = Date.now();
 
 const COLOR_FIELDS = [
   ["bg", "Background"], ["panel", "Panel"], ["panelRaised", "Raised"],
@@ -660,7 +783,7 @@ function toast(msg, err = false) {
   el.textContent = msg;
   el.className = "toast show" + (err ? " err" : "");
   clearTimeout(toast.t);
-  toast.t = setTimeout(() => el.classList.remove("show"), 3800);
+  toast.t = setTimeout(() => el.classList.remove("show"), 3600);
 }
 
 async function api(path, options = {}) {
@@ -670,15 +793,13 @@ async function api(path, options = {}) {
   return data;
 }
 
-// Segment Tabs
-document.querySelectorAll(".seg").forEach(btn => {
-  btn.onclick = () => {
-    document.querySelectorAll(".seg").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    $("tabTheme").classList.toggle("hidden", btn.dataset.tab !== "theme");
-    $("tabIcons").classList.toggle("hidden", btn.dataset.tab !== "icons");
-  };
-});
+function roleSrc(occ, role) {
+  const assigned = occ?.icons?.[role];
+  if (assigned && occ?.folder) {
+    return `/asset/${encodeURIComponent(occ.folder)}/${encodeURIComponent(assigned)}?v=${cacheBust}`;
+  }
+  return `/asset/general/${encodeURIComponent(role)}`;
+}
 
 function buildThemeFields() {
   const box = $("themeFields");
@@ -709,7 +830,7 @@ function readThemeForm() {
   for (const [key] of COLOR_FIELDS) theme[key] = $("t_" + key).value.trim() || state.defaultTheme[key];
   theme.pageGradient = $("tPageGradient").value.trim();
   theme.backgroundOpacity = Number($("tBgOpacity").value) || 0.25;
-  const occ = state.occasions.find(o => o.id === currentId);
+  const occ = !isNew ? state.occasions.find(o => o.id === currentId) : null;
   theme.backgroundImage = occ?.theme?.backgroundImage || "";
   return theme;
 }
@@ -723,40 +844,69 @@ function setThemeForm(theme) {
   $("tPageGradient").value = merged.pageGradient || "";
   $("tBgOpacity").value = merged.backgroundOpacity ?? 0.25;
   $("bgOpVal").textContent = String($("tBgOpacity").value);
-  $("bgStatus").textContent = merged.backgroundImage ? `Active: ${merged.backgroundImage}` : "None selected";
+  $("bgStatus").textContent = merged.backgroundImage ? merged.backgroundImage : "None";
   updatePreview();
 }
 
 function updatePreview() {
   const t = readThemeForm();
-  const pv = $("themePreview");
-  pv.style.background = t.pageGradient || t.bg;
-  pv.style.color = t.text;
-  pv.style.borderColor = t.line;
-  $("previewMark").textContent = t.brandMark || "✦";
-  $("previewMark").style.color = t.accent;
-  $("previewBar").style.background = t.panel;
-  $("previewBar").style.border = `1px solid ${t.line}`;
-  $("previewInput").style.background = t.inputBg;
-  $("previewInput").style.color = t.muted;
-  $("previewAcc").style.background = t.accent;
-  $("previewAcc").style.color = t.onAccent;
-  $("previewSec").style.background = t.secondary;
-  $("previewSec").style.color = t.text;
+  const occ = !isNew ? state.occasions.find(o => o.id === currentId) : null;
+  document.documentElement.style.setProperty("--ambient", t.accent || "#0a84ff");
+
+  const body = $("stageBody");
+  body.style.background = t.pageGradient || t.bg;
+  body.style.color = t.text;
+  $("stageBadge").textContent = $("fName").value.trim() || "Preview";
+  $("pvMark").textContent = t.brandMark || "✦";
+  $("pvMark").style.color = t.accent;
+
+  $("pvSettingsWrap").style.background = t.panel;
+  $("pvSettingsWrap").style.border = `1px solid ${t.line}`;
+  $("pvToolbar").style.background = t.panel;
+  $("pvToolbar").style.border = `1px solid ${t.line}`;
+  $("pvSearch").style.background = t.inputBg;
+  $("pvSearch").style.color = t.muted;
+  $("pvSearch").style.border = `1px solid ${t.line}`;
+  $("pvGalleryTab").style.background = t.accent;
+  $("pvGalleryTab").style.color = t.onAccent;
+  $("pvLikesTab").style.background = t.secondary;
+  $("pvLikesTab").style.color = t.text;
+  $("pvSyncTab").style.background = t.secondary;
+  $("pvSyncTab").style.color = t.text;
+
+  for (const n of [1, 2, 3]) {
+    $("pvCard" + n).style.background = t.panelRaised || t.panel;
+    $("pvCard" + n).style.border = `1px solid ${t.line}`;
+    $("pvThumb" + n).style.background = t.inset || t.inputBg;
+    $("pvBtn" + n).style.background = t.accent;
+    $("pvBtn" + n).style.color = t.onAccent;
+  }
+
+  // Real Mr. Bean icons inside the live preview!
+  const favUrl = roleSrc(occ, "favicon.png");
+  $("pvFavicon").src = favUrl;
+  $("headerAvatar").src = favUrl;
+  $("pageFavicon").href = favUrl;
+  $("pvSettings").src = roleSrc(occ, "settings-closed.png");
+  $("pvGallery").src = roleSrc(occ, "gallery-icon.png");
+  $("pvLikes").src = roleSrc(occ, "likes-icon.png");
+  $("pvSync").src = roleSrc(occ, "sync-icon.png");
+  $("pvFolder").src = roleSrc(occ, "folder-icon.png");
+  $("pvHidden").src = roleSrc(occ, "hidden-icon.png");
+  $("pvRecycle").src = roleSrc(occ, "recycle-bin-icon.png");
+  $("pvStorage").src = roleSrc(occ, "storage-icon.png");
+  $("pvWaiting").src = roleSrc(occ, "waiting.gif");
+  $("pvSyncGif").src = roleSrc(occ, "mr-bean-sync-v2.gif");
+
   $("bgOpVal").textContent = String($("tBgOpacity").value);
-  const occ = state.occasions.find(o => o.id === currentId);
   const bgImg = $("previewBgImg");
   if (occ && t.backgroundImage) {
-    bgImg.style.backgroundImage = `url("/asset/${encodeURIComponent(occ.folder)}/${encodeURIComponent(t.backgroundImage)}?t=${Date.now()}")`;
+    bgImg.style.backgroundImage = `url("/asset/${encodeURIComponent(occ.folder)}/${encodeURIComponent(t.backgroundImage)}?v=${cacheBust}")`;
     bgImg.style.opacity = String(t.backgroundOpacity ?? 0.25);
   } else bgImg.style.backgroundImage = "";
-  const fav = occ?.icons?.["favicon.png"];
-  $("previewLogo").src = fav
-    ? `/asset/${encodeURIComponent(occ.folder)}/${encodeURIComponent(fav)}?t=${Date.now()}`
-    : "/asset/general/favicon.png";
 }
 
-// ChatGPT Prompt Generator + Smart Parser (supports comma-separated AND JSON!)
+// ChatGPT Prompt Generator + Smart Parser
 function buildChatGptPrompt() {
   const name = $("fName").value.trim() || "my occasion";
   return `Create a sleek, high-contrast dark mode UI theme and background gradient for a photo gallery web app called "Mr. bean" celebrating "${name}".
@@ -773,7 +923,6 @@ Rules:
 function parseChatGptTheme(raw) {
   const text = String(raw || "").trim().replace(/^```[a-z]*\s*/i, "").replace(/```$/i, "").trim();
   if (!text) throw new Error("Paste ChatGPT's reply first.");
-  // 1) Try JSON first
   if (text.startsWith("{")) {
     const obj = JSON.parse(text);
     const out = {};
@@ -781,11 +930,10 @@ function parseChatGptTheme(raw) {
     if (obj.pageGradient) out.pageGradient = String(obj.pageGradient).trim();
     return out;
   }
-  // 2) Smart comma/newline key=value parser that preserves commas INSIDE pageGradient(...)!
   const keys = [...COLOR_FIELDS.map(f => f[0]), "pageGradient"];
   const keyPattern = new RegExp(`(?:^|[,;\\n]\\s*)(${keys.join("|")})\\s*[:=]\\s*`, "gi");
   const matches = [...text.matchAll(keyPattern)];
-  if (!matches.length) throw new Error("Could not recognize theme keys. Use Copy ChatGPT Prompt first.");
+  if (!matches.length) throw new Error("Could not recognize theme keys. Use Copy Prompt for ChatGPT first.");
   const out = {};
   for (let i = 0; i < matches.length; i++) {
     const keyName = keys.find(k => k.toLowerCase() === matches[i][1].toLowerCase());
@@ -798,28 +946,29 @@ function parseChatGptTheme(raw) {
   return out;
 }
 
+function applyPastedTheme(silent = false) {
+  try {
+    const parsed = parseChatGptTheme($("aiPaste").value);
+    setThemeForm({ ...readThemeForm(), ...parsed });
+    toast("✨ Theme applied! Click Save to keep it.");
+  } catch (e) {
+    if (!silent) toast(e.message, true);
+  }
+}
+
 $("copyPromptBtn").onclick = async () => {
   const prompt = buildChatGptPrompt();
   try {
     await navigator.clipboard.writeText(prompt);
-    toast("ChatGPT prompt copied! Paste it in ChatGPT.");
+    toast("Prompt copied! Paste it into ChatGPT.");
   } catch {
     $("aiPaste").value = prompt;
     $("aiPaste").select();
-    toast("Prompt placed in box — press Ctrl+C to copy");
+    toast("Prompt placed in box — press Ctrl+C");
   }
 };
-
-$("applyPasteBtn").onclick = () => {
-  try {
-    const parsed = parseChatGptTheme($("aiPaste").value);
-    const current = readThemeForm();
-    setThemeForm({ ...current, ...parsed });
-    toast("Theme applied! Click Save to keep it.");
-  } catch (e) {
-    toast(e.message, true);
-  }
-};
+$("applyPasteBtn").onclick = () => applyPastedTheme(false);
+$("aiPaste").addEventListener("paste", () => setTimeout(() => applyPastedTheme(true), 40));
 
 function updateValiditySummary() {
   const start = $("fStart").value, end = $("fEnd").value || start, repeat = $("fRepeat").checked;
@@ -834,7 +983,7 @@ function renderSidebar() {
   const list = $("occList");
   list.innerHTML = "";
   const copySel = $("copyThemeFrom");
-  copySel.innerHTML = `<option value="">Use existing preset…</option>`;
+  copySel.innerHTML = `<option value="">Preset theme…</option>`;
   for (const occ of state.occasions) {
     const opt = document.createElement("option");
     opt.value = occ.id; opt.textContent = occ.name;
@@ -844,7 +993,7 @@ function renderSidebar() {
     row.className = "occ-row" + (occ.id === currentId && !isNew ? " active" : "");
     const range = occ.startDate === occ.endDate ? occ.startDate : `${occ.startDate} → ${occ.endDate}`;
     row.innerHTML = `
-      <span class="occ-dot" style="background:${occ.theme?.bg || "#1c1c1e"};color:${occ.theme?.accent || "#fff"}">${occ.theme?.brandMark || "✦"}</span>
+      <img class="occ-thumb" src="${roleSrc(occ, "favicon.png")}" alt="${occ.name}">
       <span class="occ-copy">
         <div class="occ-name">${occ.name}</div>
         <div class="occ-meta">
@@ -858,76 +1007,88 @@ function renderSidebar() {
   }
   const n = state.git?.changes?.length || 0;
   $("gitDot").className = "status-dot" + (n ? " dirty" : "");
-  $("gitStat").textContent = n ? `${n} local change(s) ready to push` : `Synced with GitHub`;
+  $("gitStat").textContent = n ? `${n} change(s) ready to push` : "Synced with GitHub";
+}
+
+function renderGroupPills() {
+  const groups = ["All", ...new Set(state.roles.map(r => r.group))];
+  const bar = $("groupPills");
+  bar.innerHTML = "";
+  for (const g of groups) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "fpill" + (activeGroup === g ? " active" : "");
+    btn.textContent = g;
+    btn.onclick = () => { activeGroup = g; renderGroupPills(); renderIcons(); };
+    bar.append(btn);
+  }
+}
+
+function openPickerForRole(role) {
+  if (isNew) return toast("Click Save first before uploading icons.", true);
+  activeUploadRole = role;
+  $("singleInput").value = "";
+  $("singleInput").click();
 }
 
 function renderIcons() {
   const occ = !isNew ? state.occasions.find(o => o.id === currentId) : null;
-  const groups = new Map();
-  for (const r of state.roles) {
-    if (!groups.has(r.group)) groups.set(r.group, []);
-    groups.get(r.group).push(r);
-  }
   const count = occ ? Object.keys(occ.icons || {}).length : 0;
   $("iconCount").textContent = `${count}/${state.roles.length}`;
-  const container = $("iconGroups");
-  container.innerHTML = "";
-  for (const [groupName, items] of groups) {
-    const h = document.createElement("div");
-    h.className = "group-label";
-    h.textContent = groupName;
-    const grid = document.createElement("div");
-    grid.className = "icon-grid";
-    for (const item of items) {
-      const assigned = occ?.icons?.[item.role];
-      const src = assigned
-        ? `/asset/${encodeURIComponent(occ.folder)}/${encodeURIComponent(assigned)}?t=${Date.now()}`
-        : `/asset/general/${encodeURIComponent(item.role)}`;
-      const tile = document.createElement("div");
-      tile.className = "tile" + (assigned ? " set" : "");
-      tile.title = `Click or drop image to set ${item.role}`;
-      tile.innerHTML = `
-        ${assigned ? `<button type="button" class="tile-reset" title="Reset to default">×</button>` : ""}
-        <div class="tile-img"><img src="${src}" alt="${item.label}" onerror="this.style.opacity=0.25"></div>
-        <div class="tile-name">${item.label}</div>
-        <div class="tile-role">${assigned || item.role}</div>
-      `;
-      tile.onclick = e => {
-        if (e.target.closest(".tile-reset")) return;
-        if (isNew) return toast("Click Save first before uploading icons.", true);
-        activeUploadRole = item.role;
-        $("singleInput").value = "";
-        $("singleInput").click();
-      };
-      const resetBtn = tile.querySelector(".tile-reset");
-      if (resetBtn) resetBtn.onclick = async e => {
-        e.stopPropagation();
-        try {
-          const data = await api(`/api/occasions/${encodeURIComponent(currentId)}/icon?role=${encodeURIComponent(item.role)}`, { method: "DELETE" });
-          state.occasions = data.occasions; state.git = data.git;
-          renderSidebar(); renderIcons(); updatePreview();
-          toast(`Reset ${item.label}`);
-        } catch (err) { toast(err.message, true); }
-      };
-      tile.ondragover = e => { e.preventDefault(); tile.classList.add("drag"); };
-      tile.ondragleave = () => tile.classList.remove("drag");
-      tile.ondrop = async e => {
-        e.preventDefault(); tile.classList.remove("drag");
-        if (isNew) return toast("Click Save first before uploading icons.", true);
-        const file = e.dataTransfer.files?.[0];
-        if (file) await uploadSingleIcon(item.role, file);
-      };
-      grid.append(tile);
-    }
-    container.append(h, grid);
+  const grid = $("iconGrid");
+  grid.innerHTML = "";
+  const visible = activeGroup === "All" ? state.roles : state.roles.filter(r => r.group === activeGroup);
+  for (const item of visible) {
+    const assigned = occ?.icons?.[item.role];
+    const src = roleSrc(occ, item.role);
+    const tile = document.createElement("div");
+    tile.className = "tile" + (assigned ? " set" : "");
+    tile.title = `Click or drop image to replace ${item.role}`;
+    tile.innerHTML = `
+      ${assigned ? `<button type="button" class="tile-reset" title="Reset to default Mr. Bean">×</button>` : ""}
+      <div class="tile-img"><img src="${src}" alt="${item.label}"></div>
+      <div class="tile-name">${item.label}</div>
+      <div class="tile-role">${assigned || item.role}</div>
+    `;
+    tile.onclick = e => {
+      if (e.target.closest(".tile-reset")) return;
+      openPickerForRole(item.role);
+    };
+    const resetBtn = tile.querySelector(".tile-reset");
+    if (resetBtn) resetBtn.onclick = async e => {
+      e.stopPropagation();
+      try {
+        const data = await api(`/api/occasions/${encodeURIComponent(currentId)}/icon?role=${encodeURIComponent(item.role)}`, { method: "DELETE" });
+        cacheBust = Date.now();
+        state.occasions = data.occasions; state.git = data.git;
+        renderSidebar(); renderIcons(); updatePreview();
+        toast(`Reset ${item.label}`);
+      } catch (err) { toast(err.message, true); }
+    };
+    tile.ondragover = e => { e.preventDefault(); tile.classList.add("drag"); };
+    tile.ondragleave = () => tile.classList.remove("drag");
+    tile.ondrop = async e => {
+      e.preventDefault(); tile.classList.remove("drag");
+      if (isNew) return toast("Click Save first before uploading icons.", true);
+      const file = e.dataTransfer.files?.[0];
+      if (file) await uploadSingleIcon(item.role, file);
+    };
+    grid.append(tile);
   }
 }
+
+// Clickable icons directly inside the live Mr. Bean App preview + header avatar
+document.querySelectorAll("[data-quick-role]").forEach(el => {
+  el.onclick = () => openPickerForRole(el.dataset.quickRole);
+});
+$("headerAvatar").onclick = () => openPickerForRole("favicon.png");
 
 async function uploadSingleIcon(role, file) {
   try {
     const data = await api(`/api/occasions/${encodeURIComponent(currentId)}/icon?role=${encodeURIComponent(role)}&filename=${encodeURIComponent(file.name)}`, {
       method: "POST", body: file,
     });
+    cacheBust = Date.now();
     state.occasions = data.occasions; state.git = data.git;
     renderSidebar(); renderIcons(); updatePreview();
     toast(`Updated ${data.filename}`);
@@ -945,7 +1106,7 @@ async function handleBulkFiles(fileList) {
     if (role) { await uploadSingleIcon(role.role, file); matched++; }
     else skipped++;
   }
-  toast(`Uploaded ${matched} icon(s)` + (skipped ? ` · ${skipped} didn't match a slot name` : ""));
+  toast(`Uploaded ${matched} icon(s)` + (skipped ? ` · ${skipped} unmatched` : ""));
 }
 
 function selectOccasion(id) {
@@ -979,15 +1140,13 @@ function startNewOccasion() {
   updateValiditySummary();
   renderSidebar();
   renderIcons();
-  document.querySelector('[data-tab="theme"]').click();
   $("fName").focus();
 }
 
 $("fName").oninput = () => {
-  if (isNew) {
-    const s = slugify($("fName").value);
-    $("fId").value = s; $("fFolder").value = s;
-  }
+  $("editorTitle").textContent = $("fName").value.trim() || "New Occasion";
+  $("stageBadge").textContent = $("fName").value.trim() || "Preview";
+  if (isNew) { const s = slugify($("fName").value); $("fId").value = s; $("fFolder").value = s; }
 };
 $("fStart").onchange = () => {
   if (!$("fEnd").value || $("fEnd").value < $("fStart").value) $("fEnd").value = $("fStart").value;
@@ -1022,6 +1181,7 @@ $("saveBtn").onclick = async () => {
     const data = await api("/api/occasions", {
       method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload),
     });
+    cacheBust = Date.now();
     state.occasions = data.occasions; state.git = data.git;
     selectOccasion(data.occasion.id);
     toast(`Saved "${data.occasion.name}"`);
@@ -1049,21 +1209,23 @@ $("bulkDrop").ondragover = e => { e.preventDefault(); $("bulkDrop").classList.ad
 $("bulkDrop").ondragleave = () => $("bulkDrop").classList.remove("drag");
 $("bulkDrop").ondrop = e => { e.preventDefault(); $("bulkDrop").classList.remove("drag"); handleBulkFiles(e.dataTransfer.files); };
 
-$("uploadBgBtn").onclick = () => { if (isNew) return toast("Save occasion first.", true); $("bgFileInput").value = ""; $("bgFileInput").click(); };
+$("uploadBgBtn").onclick = () => { if (isNew) return toast("Click Save first.", true); $("bgFileInput").value = ""; $("bgFileInput").click(); };
 $("bgFileInput").onchange = async e => {
   const file = e.target.files?.[0];
   if (!file) return;
   try {
     const data = await api(`/api/occasions/${encodeURIComponent(currentId)}/background?filename=${encodeURIComponent(file.name)}`, { method: "POST", body: file });
+    cacheBust = Date.now();
     state.occasions = data.occasions; state.git = data.git;
     selectOccasion(currentId);
-    toast("Background image updated");
+    toast("Background photo updated");
   } catch (err) { toast(err.message, true); }
 };
 $("clearBgBtn").onclick = async () => {
   if (isNew || !currentId) return;
   try {
     const data = await api(`/api/occasions/${encodeURIComponent(currentId)}/background`, { method: "DELETE" });
+    cacheBust = Date.now();
     state.occasions = data.occasions; state.git = data.git;
     selectOccasion(currentId);
     toast("Background removed");
@@ -1074,19 +1236,20 @@ $("pushBtn").onclick = async () => {
   const btn = $("pushBtn");
   btn.disabled = true; btn.textContent = "Pushing…";
   try {
-    const data = await api("/api/git/push", {
+    await api("/api/git/push", {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ message: "Update occasions, icons and themes via Icon Studio" }),
     });
-    state.git = data.git; renderSidebar();
+    state = await api("/api/state"); renderSidebar();
     toast("Pushed to GitHub!");
   } catch (e) { toast("Push failed: " + e.message, true); }
-  finally { btn.disabled = false; btn.textContent = "Push to GitHub"; }
+  finally { btn.disabled = false; btn.textContent = "⬆ Push to GitHub"; }
 };
 
 async function init() {
   buildThemeFields();
   state = await api("/api/state");
+  renderGroupPills();
   renderSidebar();
   if (state.occasions.length) selectOccasion(state.occasions[0].id);
   else startNewOccasion();
