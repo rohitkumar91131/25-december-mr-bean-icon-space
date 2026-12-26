@@ -48,7 +48,7 @@ background-image:
 
 All 31 app icon roles are provided in `fauzi/` (29 transparent 512×512 `.webp` assets + 2 animated `.gif` files) matching the canonical filename contract in [studio/roles.mjs](../studio/roles.mjs) and registered in [occasions.json](../occasions.json):
 
-- **Header & Navigation:** Mr. Bean in a 1942 battlefield medallion (`favicon.webp`), smoky fiery battlefield polaroid stack (`gallery-icon.webp`), olive-khaki military cuff thumbs-up (`likes-icon.webp`), molten ember & antique gold sync arrows (`sync-icon(1).webp`), gunmetal-bronze gear Mr. Bean settings (`settings-open(1).webp`, `settings-closed(1).webp`).
+- **Header & Navigation:** Prabhas from the *Fauzi* poster in a 1942 battlefield medallion (`favicon.webp`), smoky fiery battlefield polaroid stack (`gallery-icon.webp`), olive-khaki military cuff thumbs-up (`likes-icon.webp`), molten ember & antique gold sync arrows (`sync-icon(1).webp`), gunmetal-bronze gear Prabhas settings (`settings-open(1).webp`, `settings-closed(1).webp`).
 - **Settings & Actions:** All 15 action/status icons restyled in weathered olive-khaki, burnished brass, parchment ivory, and molten ember-orange.
 - **Folder Controls:** All 8 folder icons in weathered antique military brass-gold with fiery ember & gold tactical ribbon accents.
-- **Animated GIFs:** 30-frame warm cinema-graded `waiting.gif` with animated rising ember sparks and olive-ember-gold border; 12-frame transparent `mr-bean-sync-v2.gif` with molten ember & brass-gold spinning arrows.
+- **Animated GIFs:** 30-frame animated *Fauzi* Prabhas battlefield poster `waiting.gif` with breathing zoom, rising ember sparks, and olive-ember-gold border; 12-frame transparent `mr-bean-sync-v2.gif` with Prabhas Fauzi medallion inside molten ember & brass-gold spinning arrows.
