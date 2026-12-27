@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T09:32:00.000Z",
+  "updatedAt": "2026-12-27T17:33:39.530Z",
   "occasions": [
     {
       "id": "christmas",
@@ -59,7 +59,23 @@
         "folder-rename-icon.png": "folder-rename-icon.webp",
         "logout-icon.png": "logout-icon(1).webp",
         "mr-bean-sync-v2.gif": "mr-bean-sync-v2.gif",
-        "waiting.gif": "waiting.gif"
+        "waiting.gif": "waiting.gif",
+        "occasion-selector-icon.png": "occasion-selector-icon.webp",
+        "voice-ai-package-icon.png": "voice-ai-package-icon.webp",
+        "download-video-icon.png": "download-video-icon.webp",
+        "frontend-update-icon.png": "frontend-update-icon.webp",
+        "work-icon.png": "work-icon.webp",
+        "work-add-icon.png": "work-add-icon.webp",
+        "work-today-icon.png": "work-today-icon.webp",
+        "work-upcoming-icon.png": "work-upcoming-icon.webp",
+        "work-all-icon.png": "work-all-icon.webp",
+        "work-done-icon.png": "work-done-icon.webp",
+        "work-daily-icon.png": "work-daily-icon.webp",
+        "work-tag-icon.png": "work-tag-icon.webp",
+        "work-notes-icon.png": "work-notes-icon.webp",
+        "work-attach-icon.png": "work-attach-icon.webp",
+        "work-voice-icon.png": "work-voice-icon.webp",
+        "work-delete-icon.png": "work-delete-icon.webp"
       }
     },
     {
@@ -119,7 +135,23 @@
         "folder-rename-icon.png": "folder-rename-icon.webp",
         "logout-icon.png": "logout-icon(1).webp",
         "mr-bean-sync-v2.gif": "mr-bean-sync-v2.gif",
-        "waiting.gif": "waiting.gif"
+        "waiting.gif": "waiting.gif",
+        "occasion-selector-icon.png": "occasion-selector-icon.webp",
+        "voice-ai-package-icon.png": "voice-ai-package-icon.webp",
+        "download-video-icon.png": "download-video-icon.webp",
+        "frontend-update-icon.png": "frontend-update-icon.webp",
+        "work-icon.png": "work-icon.webp",
+        "work-add-icon.png": "work-add-icon.webp",
+        "work-today-icon.png": "work-today-icon.webp",
+        "work-upcoming-icon.png": "work-upcoming-icon.webp",
+        "work-all-icon.png": "work-all-icon.webp",
+        "work-done-icon.png": "work-done-icon.webp",
+        "work-daily-icon.png": "work-daily-icon.webp",
+        "work-tag-icon.png": "work-tag-icon.webp",
+        "work-notes-icon.png": "work-notes-icon.webp",
+        "work-attach-icon.png": "work-attach-icon.webp",
+        "work-voice-icon.png": "work-voice-icon.webp",
+        "work-delete-icon.png": "work-delete-icon.webp"
       }
     },
     {
@@ -179,7 +211,23 @@
         "folder-rename-icon.png": "folder-rename-icon.webp",
         "logout-icon.png": "logout-icon(1).webp",
         "mr-bean-sync-v2.gif": "mr-bean-sync-v2.gif",
-        "waiting.gif": "waiting.gif"
+        "waiting.gif": "waiting.gif",
+        "occasion-selector-icon.png": "occasion-selector-icon.webp",
+        "voice-ai-package-icon.png": "voice-ai-package-icon.webp",
+        "download-video-icon.png": "download-video-icon.webp",
+        "frontend-update-icon.png": "frontend-update-icon.webp",
+        "work-icon.png": "work-icon.webp",
+        "work-add-icon.png": "work-add-icon.webp",
+        "work-today-icon.png": "work-today-icon.webp",
+        "work-upcoming-icon.png": "work-upcoming-icon.webp",
+        "work-all-icon.png": "work-all-icon.webp",
+        "work-done-icon.png": "work-done-icon.webp",
+        "work-daily-icon.png": "work-daily-icon.webp",
+        "work-tag-icon.png": "work-tag-icon.webp",
+        "work-notes-icon.png": "work-notes-icon.webp",
+        "work-attach-icon.png": "work-attach-icon.webp",
+        "work-voice-icon.png": "work-voice-icon.webp",
+        "work-delete-icon.png": "work-delete-icon.webp"
       }
     },
     {
@@ -239,7 +287,23 @@
         "folder-rename-icon.png": "folder-rename-icon.webp",
         "logout-icon.png": "logout-icon(1).webp",
         "mr-bean-sync-v2.gif": "mr-bean-sync-v2.gif",
-        "waiting.gif": "waiting.gif"
+        "waiting.gif": "waiting.gif",
+        "occasion-selector-icon.png": "occasion-selector-icon.webp",
+        "voice-ai-package-icon.png": "voice-ai-package-icon.webp",
+        "download-video-icon.png": "download-video-icon.webp",
+        "frontend-update-icon.png": "frontend-update-icon.webp",
+        "work-icon.png": "work-icon.webp",
+        "work-add-icon.png": "work-add-icon.webp",
+        "work-today-icon.png": "work-today-icon.webp",
+        "work-upcoming-icon.png": "work-upcoming-icon.webp",
+        "work-all-icon.png": "work-all-icon.webp",
+        "work-done-icon.png": "work-done-icon.webp",
+        "work-daily-icon.png": "work-daily-icon.webp",
+        "work-tag-icon.png": "work-tag-icon.webp",
+        "work-notes-icon.png": "work-notes-icon.webp",
+        "work-attach-icon.png": "work-attach-icon.webp",
+        "work-voice-icon.png": "work-voice-icon.webp",
+        "work-delete-icon.png": "work-delete-icon.webp"
       }
     },
     {
@@ -299,7 +363,23 @@
         "folder-rename-icon.png": "folder-rename-icon.webp",
         "logout-icon.png": "logout-icon(1).webp",
         "mr-bean-sync-v2.gif": "mr-bean-sync-v2.gif",
-        "waiting.gif": "waiting.gif"
+        "waiting.gif": "waiting.gif",
+        "occasion-selector-icon.png": "occasion-selector-icon.webp",
+        "voice-ai-package-icon.png": "voice-ai-package-icon.webp",
+        "download-video-icon.png": "download-video-icon.webp",
+        "frontend-update-icon.png": "frontend-update-icon.webp",
+        "work-icon.png": "work-icon.webp",
+        "work-add-icon.png": "work-add-icon.webp",
+        "work-today-icon.png": "work-today-icon.webp",
+        "work-upcoming-icon.png": "work-upcoming-icon.webp",
+        "work-all-icon.png": "work-all-icon.webp",
+        "work-done-icon.png": "work-done-icon.webp",
+        "work-daily-icon.png": "work-daily-icon.webp",
+        "work-tag-icon.png": "work-tag-icon.webp",
+        "work-notes-icon.png": "work-notes-icon.webp",
+        "work-attach-icon.png": "work-attach-icon.webp",
+        "work-voice-icon.png": "work-voice-icon.webp",
+        "work-delete-icon.png": "work-delete-icon.webp"
       }
     },
     {
@@ -359,7 +439,23 @@
         "folder-rename-icon.png": "folder-rename-icon.webp",
         "logout-icon.png": "logout-icon(1).webp",
         "mr-bean-sync-v2.gif": "mr-bean-sync-v2.gif",
-        "waiting.gif": "waiting.gif"
+        "waiting.gif": "waiting.gif",
+        "occasion-selector-icon.png": "occasion-selector-icon.webp",
+        "voice-ai-package-icon.png": "voice-ai-package-icon.webp",
+        "download-video-icon.png": "download-video-icon.webp",
+        "frontend-update-icon.png": "frontend-update-icon.webp",
+        "work-icon.png": "work-icon.webp",
+        "work-add-icon.png": "work-add-icon.webp",
+        "work-today-icon.png": "work-today-icon.webp",
+        "work-upcoming-icon.png": "work-upcoming-icon.webp",
+        "work-all-icon.png": "work-all-icon.webp",
+        "work-done-icon.png": "work-done-icon.webp",
+        "work-daily-icon.png": "work-daily-icon.webp",
+        "work-tag-icon.png": "work-tag-icon.webp",
+        "work-notes-icon.png": "work-notes-icon.webp",
+        "work-attach-icon.png": "work-attach-icon.webp",
+        "work-voice-icon.png": "work-voice-icon.webp",
+        "work-delete-icon.png": "work-delete-icon.webp"
       }
     },
     {
@@ -419,7 +515,23 @@
         "folder-rename-icon.png": "folder-rename-icon.webp",
         "logout-icon.png": "logout-icon(1).webp",
         "mr-bean-sync-v2.gif": "mr-bean-sync-v2.gif",
-        "waiting.gif": "waiting.gif"
+        "waiting.gif": "waiting.gif",
+        "occasion-selector-icon.png": "occasion-selector-icon.webp",
+        "voice-ai-package-icon.png": "voice-ai-package-icon.webp",
+        "download-video-icon.png": "download-video-icon.webp",
+        "frontend-update-icon.png": "frontend-update-icon.webp",
+        "work-icon.png": "work-icon.webp",
+        "work-add-icon.png": "work-add-icon.webp",
+        "work-today-icon.png": "work-today-icon.webp",
+        "work-upcoming-icon.png": "work-upcoming-icon.webp",
+        "work-all-icon.png": "work-all-icon.webp",
+        "work-done-icon.png": "work-done-icon.webp",
+        "work-daily-icon.png": "work-daily-icon.webp",
+        "work-tag-icon.png": "work-tag-icon.webp",
+        "work-notes-icon.png": "work-notes-icon.webp",
+        "work-attach-icon.png": "work-attach-icon.webp",
+        "work-voice-icon.png": "work-voice-icon.webp",
+        "work-delete-icon.png": "work-delete-icon.webp"
       }
     },
     {
@@ -479,7 +591,23 @@
         "folder-rename-icon.png": "folder-rename-icon.webp",
         "logout-icon.png": "logout-icon(1).webp",
         "mr-bean-sync-v2.gif": "mr-bean-sync-v2.gif",
-        "waiting.gif": "waiting.gif"
+        "waiting.gif": "waiting.gif",
+        "occasion-selector-icon.png": "occasion-selector-icon.webp",
+        "voice-ai-package-icon.png": "voice-ai-package-icon.webp",
+        "download-video-icon.png": "download-video-icon.webp",
+        "frontend-update-icon.png": "frontend-update-icon.webp",
+        "work-icon.png": "work-icon.webp",
+        "work-add-icon.png": "work-add-icon.webp",
+        "work-today-icon.png": "work-today-icon.webp",
+        "work-upcoming-icon.png": "work-upcoming-icon.webp",
+        "work-all-icon.png": "work-all-icon.webp",
+        "work-done-icon.png": "work-done-icon.webp",
+        "work-daily-icon.png": "work-daily-icon.webp",
+        "work-tag-icon.png": "work-tag-icon.webp",
+        "work-notes-icon.png": "work-notes-icon.webp",
+        "work-attach-icon.png": "work-attach-icon.webp",
+        "work-voice-icon.png": "work-voice-icon.webp",
+        "work-delete-icon.png": "work-delete-icon.webp"
       }
     },
     {
@@ -539,7 +667,23 @@
         "folder-rename-icon.png": "folder-rename-icon.webp",
         "logout-icon.png": "logout-icon(1).webp",
         "mr-bean-sync-v2.gif": "mr-bean-sync-v2.gif",
-        "waiting.gif": "waiting.gif"
+        "waiting.gif": "waiting.gif",
+        "occasion-selector-icon.png": "occasion-selector-icon.webp",
+        "voice-ai-package-icon.png": "voice-ai-package-icon.webp",
+        "download-video-icon.png": "download-video-icon.webp",
+        "frontend-update-icon.png": "frontend-update-icon.webp",
+        "work-icon.png": "work-icon.webp",
+        "work-add-icon.png": "work-add-icon.webp",
+        "work-today-icon.png": "work-today-icon.webp",
+        "work-upcoming-icon.png": "work-upcoming-icon.webp",
+        "work-all-icon.png": "work-all-icon.webp",
+        "work-done-icon.png": "work-done-icon.webp",
+        "work-daily-icon.png": "work-daily-icon.webp",
+        "work-tag-icon.png": "work-tag-icon.webp",
+        "work-notes-icon.png": "work-notes-icon.webp",
+        "work-attach-icon.png": "work-attach-icon.webp",
+        "work-voice-icon.png": "work-voice-icon.webp",
+        "work-delete-icon.png": "work-delete-icon.webp"
       }
     }
   ]
