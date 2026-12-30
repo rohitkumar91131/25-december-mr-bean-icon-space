@@ -207,10 +207,10 @@ const server = http.createServer(async (req, res) => {
       const folder = safeFolderName(body.folder || id);
       const startDate = String(body.startDate || "").trim();
       const endDate = String(body.endDate || startDate).trim();
-      if (!DATE_RE.test(startDate) || !DATE_RE.test(endDate)) {
-        return sendJson(res, 400, { error: "Start and end dates must use YYYY-MM-DD" });
+      if ((startDate && !DATE_RE.test(startDate)) || (endDate && !DATE_RE.test(endDate)) || (!startDate && endDate)) {
+        return sendJson(res, 400, { error: "Start and end dates must use YYYY-MM-DD (or both be blank for manual themes)" });
       }
-      if (!body.repeatYearly && endDate < startDate) {
+      if (startDate && endDate && !body.repeatYearly && endDate < startDate) {
         return sendJson(res, 400, { error: "End date must be on or after start date" });
       }
       await mkdir(resolveInsideRepo(folder), { recursive: true });
